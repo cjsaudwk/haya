@@ -1,218 +1,96 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CODE ECLIPSE</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Courier New', Courier, monospace;
-      background-color: #090910;
-      background-image: 
-        radial-gradient(circle at 50% 40%, rgba(255, 0, 127, 0.15) 0%, transparent 50%),
-        radial-gradient(circle at 80% 80%, rgba(0, 243, 255, 0.12) 0%, transparent 40%),
-        linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
-      color: #e0f7fa;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 15px 30px;
-      background: rgba(13, 13, 26, 0.85);
-      backdrop-filter: blur(8px);
-      border-bottom: 2px solid #00f3ff;
-      box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .logo-area {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-    }
-
-    .logo-area img {
-      height: 40px;
-      width: auto;
-      filter: drop-shadow(0 0 6px #00f3ff);
-    }
-
-    .logo-text {
-      font-size: 1.3rem;
-      font-weight: bold;
-      color: #00f3ff;
-      letter-spacing: 2px;
-      text-shadow: 0 0 8px #00f3ff;
-    }
-
-    .nav-controls {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-    }
-
-    button {
-      font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: bold;
-      padding: 10px 18px;
-      cursor: pointer;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      transition: all 0.2s ease;
-    }
-
-    .side-btn {
-      background: rgba(0, 243, 255, 0.15);
-      color: #00f3ff;
-      border: 1px solid #00f3ff;
-      box-shadow: 0 0 10px rgba(0, 243, 255, 0.5), inset 0 0 8px rgba(0, 243, 255, 0.3);
-    }
-
-    .side-btn.off {
-      background: rgba(50, 50, 60, 0.2);
-      color: #64748b;
-      border: 1px solid #475569;
-      box-shadow: none;
-    }
-
-    .menu-btn {
-      background: rgba(255, 0, 127, 0.15);
-      color: #ff007f;
-      border: 1px solid #ff007f;
-      box-shadow: 0 0 10px rgba(255, 0, 127, 0.4);
-    }
-
-    .menu-btn:hover {
-      background: #ff007f;
-      color: #090910;
-      box-shadow: 0 0 20px #ff007f;
-    }
-
-    .dropdown-menu {
-      position: fixed;
-      top: 72px;
-      right: 30px;
-      background: rgba(13, 13, 26, 0.95);
-      border: 1px solid #ff007f;
-      box-shadow: 0 0 20px rgba(255, 0, 127, 0.4);
-      display: none;
-      flex-direction: column;
-      min-width: 180px;
-      z-index: 99;
-    }
-
-    .dropdown-menu.open {
-      display: flex;
-    }
-
-    .dropdown-menu a {
-      color: #e0f7fa;
-      text-decoration: none;
-      padding: 14px 20px;
-      border-bottom: 1px solid rgba(255, 0, 127, 0.2);
-      transition: 0.2s;
-    }
-
-    .dropdown-menu a:hover {
-      background: rgba(255, 0, 127, 0.2);
-      color: #00f3ff;
-      padding-left: 26px;
-    }
-
-    main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 2rem;
-    }
-
-    h1 {
-      font-size: clamp(3rem, 8vw, 5.5rem);
-      font-weight: 900;
-      letter-spacing: 6px;
-      color: #ffffff;
-      text-shadow: 
-        -3px 0 #ff007f,
-        3px 0 #00f3ff,
-        0 0 25px rgba(0, 243, 255, 0.8);
-      margin-bottom: 1rem;
-    }
-
-    .subtitle {
-      font-size: 1.1rem;
-      color: #00f3ff;
-      letter-spacing: 3px;
-      opacity: 0.85;
-    }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CODE ECLIPSE</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:monospace;background:#090910 radial-gradient(circle at 50% 45%,rgba(0,243,255,.15),transparent 60%);color:#e0f7fa;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:15px 25px;background:rgba(13,13,26,.9);border-bottom:2px solid #00f3ff;box-shadow:0 0 15px rgba(0,243,255,.4)}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer;color:#00f3ff;font-size:1.3rem;font-weight:bold}
+.logo img{height:38px;filter:drop-shadow(0 0 6px #00f3ff)}
+button{font-family:inherit;font-weight:bold;padding:10px 16px;cursor:pointer;transition:.2s}
+.side{background:rgba(0,243,255,.15);color:#00f3ff;border:1px solid #00f3ff;box-shadow:0 0 10px rgba(0,243,255,.5)}
+.side.off{background:rgba(50,50,60,.2);color:#64748b;border-color:#475569;box-shadow:none}
+.menu{background:rgba(255,0,127,.15);color:#ff007f;border:1px solid #ff007f;margin-left:10px}
+.menu:hover{background:#ff007f;color:#090910}
+nav{position:fixed;top:70px;right:25px;background:#0d0d1a;border:1px solid #ff007f;display:none;flex-direction:column;min-width:180px;z-index:99}
+nav.open{display:flex}
+nav a{padding:14px 18px;border-bottom:1px solid rgba(255,0,127,.2);cursor:pointer}
+nav a:hover{background:rgba(255,0,127,.2);color:#00f3ff}
+main{flex:1;display:flex;justify-content:center;align-items:center;padding:1.5rem}
+.sec{display:none;width:100%;justify-content:center;align-items:center;flex-direction:column}
+.sec.on{display:flex}
+.sheet{position:relative;width:min(92vw,740px);min-height:340px;padding:3rem 1.5rem;background:linear-gradient(135deg,rgba(0,243,255,.15),rgba(0,168,255,.05),rgba(0,243,255,.16));border:1.5px solid #00f3ff;box-shadow:0 0 35px rgba(0,243,255,.35),inset 0 0 35px rgba(0,243,255,.2);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;animation:boot .6s ease}
+@keyframes boot{0%{opacity:0;transform:scaleY(.05)}100%{opacity:1;transform:scale(1)}}
+.title{font-size:clamp(1.8rem,5vw,3.3rem);font-weight:900;color:#fff;text-shadow:0 0 15px #00f3ff;letter-spacing:.25em;min-height:1.4em;margin-bottom:1.5rem}
+.cur{display:inline-block;width:12px;height:1em;background:#00f3ff;animation:blk .7s infinite}
+@keyframes blk{50%{opacity:0}}
+.acts{display:flex;gap:14px;opacity:0;pointer-events:none;transition:.4s;margin-bottom:1rem}
+.acts.on{opacity:1;pointer-events:auto}
+.b1{background:rgba(0,243,255,.2);color:#00f3ff;border:1.5px solid #00f3ff}
+.b1:hover{background:#00f3ff;color:#090910}
+.b2{background:rgba(255,0,127,.2);color:#ff007f;border:1.5px solid #ff007f}
+.b2:hover{background:#ff007f;color:#090910}
+.rep{position:absolute;bottom:12px;background:rgba(0,243,255,.12);border:1px solid #00f3ff;color:#00f3ff;font-size:.75rem;padding:6px 12px}
+.box{width:min(92vw,820px);background:rgba(13,13,26,.9);border:1.5px solid #00f3ff;padding:2rem}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(0,243,255,.3);padding-bottom:1rem;margin-bottom:1.5rem}
+.cut{background:rgba(0,243,255,.06);border:1px dashed #00f3ff;padding:2.5rem;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.card{background:rgba(0,243,255,.05);border:1px solid #ff007f;padding:1.2rem}
+.card h3{color:#ff007f;margin-bottom:.5rem}
+</style>
 </head>
 <body>
-
-  <header>
-    <a href="#" class="logo-area">
-      <img src="code.png" alt="CODE">
-      <span class="logo-text">CODE</span>
-    </a>
-
-    <div class="nav-controls">
-      <button id="sideToggleBtn" class="side-btn" onclick="toggleSideBtn()">SIDE: ON</button>
-      <button class="menu-btn" onclick="toggleMenu()">MENU ☰</button>
+<header>
+  <div class="logo" onclick="snd(880,1400);go('home')"><img src="code.png" alt="CODE"><span>CODE</span></div>
+  <div>
+    <button id="sb" class="side" onclick="snd(600,1100);togS()">SIDE: ON</button>
+    <button class="menu" onclick="snd(750,500);togM()">MENU ☰</button>
+  </div>
+</header>
+<nav id="mn">
+  <a onclick="snd(880,1400);go('home');togM()">MAIN TERMINAL</a>
+  <a onclick="snd(880,1400);go('web');togM()">PROLOGUE WEBTOON</a>
+  <a onclick="snd(880,1400);go('wld');togM()">WORLD ARCHIVE</a>
+</nav>
+<main>
+  <section id="p-home" class="sec on">
+    <div class="sheet" onclick="run(1)">
+      <div class="title"><span id="tx"></span><span class="cur"></span></div>
+      <div id="ac" class="acts" onclick="event.stopPropagation()">
+        <button class="b1" onclick="snd(900,1500);go('web')">프롤로그 웹툰 보기</button>
+        <button class="b2" onclick="snd(900,1500);go('wld')">세계관 보기</button>
+      </div>
+      <button class="rep" onclick="event.stopPropagation();snd(900,1500);run(1)">🔊 SOUND REPLAY</button>
     </div>
-  </header>
-
-  <nav id="dropdownMenu" class="dropdown-menu">
-    <a href="#system">SYSTEM</a>
-    <a href="#network">NETWORK</a>
-    <a href="#protocol">PROTOCOL</a>
-    <a href="#terminal">TERMINAL</a>
-  </nav>
-
-  <main>
-    <h1>CODE ECLIPSE</h1>
-    <p class="subtitle">[ SYSTEM INITIALIZED // NEON PROTOCOL ACTIVE ]</p>
-  </main>
-
-  <script>
-    let isSideOn = true;
-    function toggleSideBtn() {
-      const btn = document.getElementById('sideToggleBtn');
-      isSideOn = !isSideOn;
-
-      if (isSideOn) {
-        btn.textContent = 'SIDE: ON';
-        btn.classList.remove('off');
-      } else {
-        btn.textContent = 'SIDE: OFF';
-        btn.classList.add('off');
-      }
-    }
-
-    function toggleMenu() {
-      const menu = document.getElementById('dropdownMenu');
-      menu.classList.toggle('open');
-    }
-  </script>
-
+  </section>
+  <section id="p-web" class="sec">
+    <div class="box">
+      <div class="top"><h2 style="color:#00f3ff">// PROLOGUE WEBTOON</h2><button class="b1" onclick="snd(800,1200);go('home')">◀ 메인으로</button></div>
+      <div class="cut"><p style="color:#00f3ff">[ EPISODE 00 : ECLIPSE ]</p><p>웹툰 이미지가 표시되는 영역입니다.</p></div>
+    </div>
+  </section>
+  <section id="p-wld" class="sec">
+    <div class="box">
+      <div class="top"><h2 style="color:#00f3ff">// WORLD ARCHIVE</h2><button class="b1" onclick="snd(800,1200);go('home')">◀ 메인으로</button></div>
+      <div class="grid">
+        <div class="card"><h3>01. 배경 도시</h3><p>네온 에너지와 데이터가 지배하는 미래 도시의 이클립스 구역.</p></div>
+        <div class="card"><h3>02. CODE ECLIPSE</h3><p>시스템의 균열 속에서 해독되는 금기된 프로토콜.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+let c=null,sOn=1,tm=null;
+function ac(){if(!c)c=new(window.AudioContext||window.webkitAudioContext)();if(c.state==='suspended')c.resume();return c}
+function snd(f1,f2){try{let x=ac(),o=x.createOscillator(),g=x.createGain();o.frequency.setValueAtTime(f1,x.currentTime);o.frequency.exponentialRampToValueAtTime(f2,x.currentTime+.07);g.gain.setValueAtTime(.1,x.currentTime);g.gain.exponentialRampToValueAtTime(.001,x.currentTime+.08);o.connect(g);g.connect(x.destination);o.start();o.stop(x.currentTime+.085)}catch(e){}}
+function go(p){document.querySelectorAll('.sec').forEach(e=>e.classList.remove('on'));document.getElementById('p-'+p).classList.add('on');document.getElementById('mn').classList.remove('open')}
+function togS(){let b=document.getElementById('sb');sOn=!sOn;b.textContent=sOn?'SIDE: ON':'SIDE: OFF';b.classList.toggle('off',!sOn)}
+function togM(){document.getElementById('mn').classList.toggle('open')}
+function run(s){let t=document.getElementById('tx'),a=document.getElementById('ac'),w="CODE ECLIPSE",i=0;t.textContent="";a.classList.remove('on');clearInterval(tm);if(s)ac();tm=setInterval(()=>{if(i<w.length){t.textContent+=w[i];if(w[i]!==" ")snd(950+(i%4)*140,1400+(i%4)*140);i++}else{clearInterval(tm);a.classList.add('on')}},170)}
+window.onload=()=>setTimeout(()=>run(0),400);
+document.addEventListener('click',()=>ac(),{once:1});
+</script>
 </body>
 </html>
