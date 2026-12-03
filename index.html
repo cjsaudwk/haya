@@ -6,91 +6,130 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:monospace;background:#090910 radial-gradient(circle at 50% 45%,rgba(0,243,255,.15),transparent 60%);color:#e0f7fa;min-height:100vh;display:flex;flex-direction:column}
-header{display:flex;justify-content:space-between;align-items:center;padding:15px 25px;background:rgba(13,13,26,.9);border-bottom:2px solid #00f3ff;box-shadow:0 0 15px rgba(0,243,255,.4)}
-.logo{display:flex;align-items:center;gap:10px;cursor:pointer;color:#00f3ff;font-size:1.3rem;font-weight:bold}
-.logo img{height:38px;filter:drop-shadow(0 0 6px #00f3ff)}
-button{font-family:inherit;font-weight:bold;padding:10px 16px;cursor:pointer;transition:.2s}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:rgba(13,13,26,.92);border-bottom:2px solid #00f3ff;box-shadow:0 0 15px rgba(0,243,255,.4);position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:8px;cursor:pointer;color:#00f3ff;font-size:clamp(1rem,3vw,1.25rem);font-weight:bold}
+.logo img{height:32px;filter:drop-shadow(0 0 6px #00f3ff)}
+button{font-family:inherit;font-weight:bold;padding:8px 14px;cursor:pointer;transition:.2s;font-size:clamp(.8rem,2.2vw,.95rem)}
 .side{background:rgba(0,243,255,.15);color:#00f3ff;border:1px solid #00f3ff;box-shadow:0 0 10px rgba(0,243,255,.5)}
 .side.off{background:rgba(50,50,60,.2);color:#64748b;border-color:#475569;box-shadow:none}
-.menu{background:rgba(255,0,127,.15);color:#ff007f;border:1px solid #ff007f;margin-left:10px}
+.menu{background:rgba(255,0,127,.15);color:#ff007f;border:1px solid #ff007f;margin-left:6px}
 .menu:hover{background:#ff007f;color:#090910}
-nav{position:fixed;top:70px;right:25px;background:#0d0d1a;border:1px solid #ff007f;display:none;flex-direction:column;min-width:180px;z-index:99}
+nav{position:fixed;top:60px;right:20px;background:#0d0d1a;border:1px solid #ff007f;display:none;flex-direction:column;min-width:190px;z-index:99;box-shadow:0 0 20px rgba(255,0,127,.4)}
 nav.open{display:flex}
-nav a{padding:14px 18px;border-bottom:1px solid rgba(255,0,127,.2);cursor:pointer}
-nav a:hover{background:rgba(255,0,127,.2);color:#00f3ff}
-main{flex:1;display:flex;justify-content:center;align-items:center;padding:1.5rem}
+nav a{padding:13px 18px;border-bottom:1px solid rgba(255,0,127,.2);cursor:pointer;font-size:.95rem}
+nav a:hover{background:rgba(255,0,127,.25);color:#00f3ff}
+main{flex:1;display:flex;justify-content:center;align-items:center;padding:1rem}
 .sec{display:none;width:100%;justify-content:center;align-items:center;flex-direction:column}
 .sec.on{display:flex}
-.sheet{position:relative;width:min(92vw,740px);min-height:340px;padding:3rem 1.5rem;background:linear-gradient(135deg,rgba(0,243,255,.15),rgba(0,168,255,.05),rgba(0,243,255,.16));border:1.5px solid #00f3ff;box-shadow:0 0 35px rgba(0,243,255,.35),inset 0 0 35px rgba(0,243,255,.2);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;animation:boot .6s ease}
+.sheet{position:relative;width:min(94vw,720px);padding:3rem 1.2rem;background:linear-gradient(135deg,rgba(0,243,255,.15),rgba(0,168,255,.05),rgba(0,243,255,.16));border:1.5px solid #00f3ff;box-shadow:0 0 35px rgba(0,243,255,.35),inset 0 0 35px rgba(0,243,255,.2);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;animation:boot .6s ease}
 @keyframes boot{0%{opacity:0;transform:scaleY(.05)}100%{opacity:1;transform:scale(1)}}
-.title{font-size:clamp(1.8rem,5vw,3.3rem);font-weight:900;color:#fff;text-shadow:0 0 15px #00f3ff;letter-spacing:.25em;min-height:1.4em;margin-bottom:1.5rem}
-.cur{display:inline-block;width:12px;height:1em;background:#00f3ff;animation:blk .7s infinite}
+.title{font-size:clamp(1.5rem,5vw,3.1rem);font-weight:900;color:#fff;text-shadow:0 0 15px #00f3ff;letter-spacing:.22em;min-height:1.4em;margin-bottom:1.5rem}
+.cur{display:inline-block;width:10px;height:1em;background:#00f3ff;animation:blk .7s infinite}
 @keyframes blk{50%{opacity:0}}
-.acts{display:flex;gap:14px;opacity:0;pointer-events:none;transition:.4s;margin-bottom:1rem}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;opacity:0;pointer-events:none;transition:.4s}
 .acts.on{opacity:1;pointer-events:auto}
 .b1{background:rgba(0,243,255,.2);color:#00f3ff;border:1.5px solid #00f3ff}
 .b1:hover{background:#00f3ff;color:#090910}
 .b2{background:rgba(255,0,127,.2);color:#ff007f;border:1.5px solid #ff007f}
 .b2:hover{background:#ff007f;color:#090910}
-.rep{position:absolute;bottom:12px;background:rgba(0,243,255,.12);border:1px solid #00f3ff;color:#00f3ff;font-size:.75rem;padding:6px 12px}
-.box{width:min(92vw,820px);background:rgba(13,13,26,.9);border:1.5px solid #00f3ff;padding:2rem}
-.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(0,243,255,.3);padding-bottom:1rem;margin-bottom:1.5rem}
-.cut{background:rgba(0,243,255,.06);border:1px dashed #00f3ff;padding:2.5rem;text-align:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
-.card{background:rgba(0,243,255,.05);border:1px solid #ff007f;padding:1.2rem}
-.card h3{color:#ff007f;margin-bottom:.5rem}
+.box{width:min(95vw,920px);background:rgba(13,13,26,.92);border:1.5px solid #00f3ff;padding:clamp(1.2rem,3vw,2rem)}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(0,243,255,.3);padding-bottom:.8rem;margin-bottom:1.2rem;gap:10px}
+.top h2{font-size:clamp(1.1rem,3.5vw,1.5rem);color:#00f3ff}
+.web-list{display:flex;flex-direction:column;align-items:center;max-height:72vh;overflow-y:auto}
+.web-list img{width:100%;max-width:640px;display:block}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.2rem}
+.tab{background:rgba(0,243,255,.08);color:#94a3b8;border:1px solid rgba(0,243,255,.4);padding:7px 12px;font-size:.82rem}
+.tab.act,.tab:hover{background:#00f3ff;color:#090910;border-color:#00f3ff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem}
+.card{background:rgba(0,243,255,.05);border:1px solid #ff007f;padding:1.1rem}
+.card h3{color:#ff007f;margin-bottom:.4rem;font-size:1.05rem}
+.card span{display:inline-block;font-size:.75rem;color:#00f3ff;margin-bottom:.5rem}
+.card p{font-size:.88rem;line-height:1.5;color:#cbd5e1}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo" onclick="snd(880,1400);go('home')"><img src="code.png" alt="CODE"><span>CODE</span></div>
+  <div class="logo" onclick="mBtn();go('home')"><img src="code.png" alt="CODE"><span>CODE</span></div>
   <div>
-    <button id="sb" class="side" onclick="snd(600,1100);togS()">SIDE: ON</button>
-    <button class="menu" onclick="snd(750,500);togM()">MENU ☰</button>
+    <button id="sb" class="side" onclick="mBtn();togS()">SIDE: ON</button>
+    <button class="menu" onclick="mBtn();togM()">메뉴 ☰</button>
   </div>
 </header>
 <nav id="mn">
-  <a onclick="snd(880,1400);go('home');togM()">MAIN TERMINAL</a>
-  <a onclick="snd(880,1400);go('web');togM()">PROLOGUE WEBTOON</a>
-  <a onclick="snd(880,1400);go('wld');togM()">WORLD ARCHIVE</a>
+  <a onclick="mBtn();go('home');togM()">메인 화면</a>
+  <a onclick="mBtn();go('wld');togM()">코드:이클립스</a>
+  <a onclick="mBtn();go('web');togM()">프롤로그 웹툰</a>
+  <a onclick="mBtn();go('chr');togM()">캐릭터 보기</a>
+  <a onclick="mBtn();go('fac');togM()">세력</a>
 </nav>
 <main>
   <section id="p-home" class="sec on">
-    <div class="sheet" onclick="run(1)">
+    <div class="sheet">
       <div class="title"><span id="tx"></span><span class="cur"></span></div>
-      <div id="ac" class="acts" onclick="event.stopPropagation()">
-        <button class="b1" onclick="snd(900,1500);go('web')">프롤로그 웹툰 보기</button>
-        <button class="b2" onclick="snd(900,1500);go('wld')">세계관 보기</button>
+      <div id="ac" class="acts">
+        <button class="b1" onclick="mBtn();go('web')">프롤로그 웹툰 보기</button>
+        <button class="b2" onclick="mBtn();go('wld')">세계관 보기</button>
       </div>
-      <button class="rep" onclick="event.stopPropagation();snd(900,1500);run(1)">🔊 SOUND REPLAY</button>
     </div>
   </section>
   <section id="p-web" class="sec">
     <div class="box">
-      <div class="top"><h2 style="color:#00f3ff">// PROLOGUE WEBTOON</h2><button class="b1" onclick="snd(800,1200);go('home')">◀ 메인으로</button></div>
-      <div class="cut"><p style="color:#00f3ff">[ EPISODE 00 : ECLIPSE ]</p><p>웹툰 이미지가 표시되는 영역입니다.</p></div>
+      <div class="top"><h2>// 프롤로그 웹툰</h2><button class="b1" onclick="mBtn();go('home')">◀ 메인</button></div>
+      <div class="web-list" id="wlist"></div>
     </div>
   </section>
   <section id="p-wld" class="sec">
     <div class="box">
-      <div class="top"><h2 style="color:#00f3ff">// WORLD ARCHIVE</h2><button class="b1" onclick="snd(800,1200);go('home')">◀ 메인으로</button></div>
+      <div class="top"><h2>// 코드:이클립스 (세계관)</h2><button class="b1" onclick="mBtn();go('home')">◀ 메인</button></div>
       <div class="grid">
-        <div class="card"><h3>01. 배경 도시</h3><p>네온 에너지와 데이터가 지배하는 미래 도시의 이클립스 구역.</p></div>
-        <div class="card"><h3>02. CODE ECLIPSE</h3><p>시스템의 균열 속에서 해독되는 금기된 프로토콜.</p></div>
+        <div class="card"><h3>01. 배경 도시</h3><p>네온 에너지와 거대 데이터가 지배하는 미래 도시의 이클립스 구역.</p></div>
+        <div class="card"><h3>02. CODE ECLIPSE</h3><p>시스템의 균열 속에서 발견되어 해독되는 금기된 프로토콜.</p></div>
       </div>
+    </div>
+  </section>
+  <section id="p-chr" class="sec">
+    <div class="box">
+      <div class="top"><h2>// 캐릭터 보기</h2><button class="b1" onclick="mBtn();go('home')">◀ 메인</button></div>
+      <div class="tabs" id="ftabs"></div>
+      <div class="grid" id="clist"></div>
+    </div>
+  </section>
+  <section id="p-fac" class="sec">
+    <div class="box">
+      <div class="top"><h2>// 주요 세력</h2><button class="b1" onclick="mBtn();go('home')">◀ 메인</button></div>
+      <div class="grid" id="flist"></div>
     </div>
   </section>
 </main>
 <script>
 let c=null,sOn=1,tm=null;
+const facs=['전체','제로 라인','나우 유 씨미','판테온 코퍼레이션','파이트 클','네온 이카루스','무소속'];
+const chars=[
+  {n:'코드명 ALPHA',f:'제로 라인',d:'제로 라인 소속 선봉 요원.'},
+  {n:'환영술사',f:'나우 유 씨미',d:'데이터 위장과 은신에 특화된 정보원.'},
+  {n:'디렉터 K',f:'판테온 코퍼레이션',d:'거대 기업 판테온의 핵심 관리자.'},
+  {n:'브레이커',f:'파이트 클',d:'지하 투기장과 실전을 지배하는 전투원.'},
+  {n:'윙스',f:'네온 이카루스',d:'네온 하늘을 누비는 고속 기동 요원.'},
+  {n:'방랑자',f:'무소속',d:'어느 세력에도 속하지 않은 독자 행동가.'}
+];
 function ac(){if(!c)c=new(window.AudioContext||window.webkitAudioContext)();if(c.state==='suspended')c.resume();return c}
-function snd(f1,f2){try{let x=ac(),o=x.createOscillator(),g=x.createGain();o.frequency.setValueAtTime(f1,x.currentTime);o.frequency.exponentialRampToValueAtTime(f2,x.currentTime+.07);g.gain.setValueAtTime(.1,x.currentTime);g.gain.exponentialRampToValueAtTime(.001,x.currentTime+.08);o.connect(g);g.connect(x.destination);o.start();o.stop(x.currentTime+.085)}catch(e){}}
+function mBtn(){try{let x=ac(),o=x.createOscillator(),g=x.createGain();o.type='square';o.frequency.setValueAtTime(320,x.currentTime);o.frequency.setValueAtTime(640,x.currentTime+.025);g.gain.setValueAtTime(.08,x.currentTime);g.gain.exponentialRampToValueAtTime(.001,x.currentTime+.06);o.connect(g);g.connect(x.destination);o.start();o.stop(x.currentTime+.065)}catch(e){}}
+function mDat(i){try{let x=ac(),o=x.createOscillator(),g=x.createGain();o.type='sawtooth';let f=480+(i%3)*160;o.frequency.setValueAtTime(f,x.currentTime);o.frequency.exponentialRampToValueAtTime(f*1.8,x.currentTime+.04);g.gain.setValueAtTime(.06,x.currentTime);g.gain.exponentialRampToValueAtTime(.001,x.currentTime+.045);o.connect(g);g.connect(x.destination);o.start();o.stop(x.currentTime+.05)}catch(e){}}
 function go(p){document.querySelectorAll('.sec').forEach(e=>e.classList.remove('on'));document.getElementById('p-'+p).classList.add('on');document.getElementById('mn').classList.remove('open')}
 function togS(){let b=document.getElementById('sb');sOn=!sOn;b.textContent=sOn?'SIDE: ON':'SIDE: OFF';b.classList.toggle('off',!sOn)}
 function togM(){document.getElementById('mn').classList.toggle('open')}
-function run(s){let t=document.getElementById('tx'),a=document.getElementById('ac'),w="CODE ECLIPSE",i=0;t.textContent="";a.classList.remove('on');clearInterval(tm);if(s)ac();tm=setInterval(()=>{if(i<w.length){t.textContent+=w[i];if(w[i]!==" ")snd(950+(i%4)*140,1400+(i%4)*140);i++}else{clearInterval(tm);a.classList.add('on')}},170)}
-window.onload=()=>setTimeout(()=>run(0),400);
-document.addEventListener('click',()=>ac(),{once:1});
+function run(){let t=document.getElementById('tx'),a=document.getElementById('ac'),w="CODE ECLIPSE",i=0;t.textContent="";a.classList.remove('on');clearInterval(tm);ac();tm=setInterval(()=>{if(i<w.length){t.textContent+=w[i];if(w[i]!==" ")mDat(i);i++}else{clearInterval(tm);a.classList.add('on')}},170)}
+function renderC(f){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('act',b.textContent===f));
+  document.getElementById('clist').innerHTML=chars.filter(x=>f==='전체'||x.f===f).map(x=>`<div class="card"><span>[${x.f}]</span><h3>${x.n}</h3><p>${x.d}</p></div>`).join('');
+}
+window.onload=()=>{
+  for(let i=1;i<=9;i++)document.getElementById('wlist').innerHTML+=`<img src="${i}.png" alt="${i}컷">`;
+  document.getElementById('ftabs').innerHTML=facs.map(f=>`<button class="tab" onclick="mBtn();renderC('${f}')">${f}</button>`).join('');
+  document.getElementById('flist').innerHTML=facs.slice(1).map((f,i)=>`<div class="card"><span>SECTOR 0${i+1}</span><h3>${f}</h3><p>${f} 세력의 기밀 데이터 아카이브입니다.</p></div>`).join('');
+  renderC('전체');setTimeout(run,350);
+};
+['pointerdown','keydown','touchstart'].forEach(e=>document.addEventListener(e,()=>ac(),{once:1}));
 </script>
 </body>
 </html>
