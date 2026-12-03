@@ -16,8 +16,8 @@ header{display:flex;justify-content:space-between;align-items:center;padding:12p
 .logo{display:flex;align-items:center;gap:8px;cursor:pointer;color:#00f3ff;font-size:1.2rem;font-weight:bold}
 .logo img{height:32px;filter:drop-shadow(0 0 6px #00f3ff)}
 button{font-family:inherit;font-weight:bold;padding:8px 14px;cursor:pointer;transition:.2s;font-size:.88rem}
-.side{background:rgba(0,243,255,.15);color:#00f3ff;border:1px solid #00f3ff}
-.side.off{background:rgba(50,50,60,.2);color:#64748b;border-color:#475569}
+.side{background:rgba(0,243,255,.15);color:#00f3ff;border:1px solid #00f3ff;box-shadow:0 0 10px rgba(0,243,255,.4)}
+.side.off{background:rgba(50,50,60,.2);color:#64748b;border-color:#475569;box-shadow:none}
 .menu{background:rgba(255,0,127,.15);color:#ff007f;border:1px solid #ff007f;margin-left:6px}
 nav{position:fixed;top:60px;right:20px;background:#0d0d1a;border:1px solid #ff007f;display:none;flex-direction:column;min-width:180px;z-index:99}
 nav.open{display:flex}
@@ -52,7 +52,7 @@ main{flex:1;display:flex;justify-content:center;align-items:center;padding:1rem}
 <div id="app">
   <header>
     <div class="logo" onclick="mBtn();go('home')"><img src="code.png" alt="CODE"><span>CODE</span></div>
-    <div><button id="sb" class="side" onclick="mBtn();togS()">SIDE: ON</button><button class="menu" onclick="mBtn();togM()">메뉴 ☰</button></div>
+    <div><button id="sb" class="side" onclick="mBtn();togS()">BGM: ON</button><button class="menu" onclick="mBtn();togM()">메뉴 ☰</button></div>
   </header>
   <nav id="mn">
     <a onclick="mBtn();go('home');togM()">메인 화면</a>
@@ -75,7 +75,7 @@ main{flex:1;display:flex;justify-content:center;align-items:center;padding:1rem}
   </main>
 </div>
 <script>
-let c=null,sOn=1,tm=null;
+let c=null,bgmOn=1,tm=null,step=0;
 const facs=['전체','제로 라인','나우 유 씨미','판테온 코퍼레이션','파이트 클','네온 이카루스','무소속'];
 const chars=[
   {n:'코드명 ALPHA',f:'제로 라인',d:'제로 라인 소속 선봉 요원.'},
@@ -88,8 +88,25 @@ const chars=[
 function ac(){if(!c)c=new(window.AudioContext||window.webkitAudioContext)();if(c.state==='suspended')c.resume();return c}
 function mBtn(){try{let x=ac(),o=x.createOscillator(),g=x.createGain();o.type='square';o.frequency.setValueAtTime(320,x.currentTime);o.frequency.setValueAtTime(640,x.currentTime+.025);g.gain.setValueAtTime(.08,x.currentTime);g.gain.exponentialRampToValueAtTime(.001,x.currentTime+.06);o.connect(g);g.connect(x.destination);o.start();o.stop(x.currentTime+.065)}catch(e){}}
 function mDat(i){try{let x=ac(),o=x.createOscillator(),g=x.createGain();o.type='sawtooth';let f=480+(i%3)*160;o.frequency.setValueAtTime(f,x.currentTime);o.frequency.exponentialRampToValueAtTime(f*1.8,x.currentTime+.04);g.gain.setValueAtTime(.06,x.currentTime);g.gain.exponentialRampToValueAtTime(.001,x.currentTime+.045);o.connect(g);g.connect(x.destination);o.start();o.stop(x.currentTime+.05)}catch(e){}}
+function playBgm(){
+  if(!bgmOn||!c||c.state!=='running')return;
+  const bass=[65.41,65.41,77.78,65.41,87.31,87.31,98.00,77.78];
+  const lead=[261.63,0,311.13,392.00,349.23,0,293.66,311.13];
+  let b=c.createOscillator(),bg=c.createGain();
+  b.type='sawtooth';b.frequency.setValueAtTime(bass[step%8],c.currentTime);
+  bg.gain.setValueAtTime(.045,c.currentTime);bg.gain.exponentialRampToValueAtTime(.001,c.currentTime+.24);
+  b.connect(bg);bg.connect(c.destination);b.start();b.stop(c.currentTime+.25);
+  let nf=lead[step%8];
+  if(nf>0){
+    let l=c.createOscillator(),lg=c.createGain();
+    l.type='triangle';l.frequency.setValueAtTime(nf,c.currentTime);
+    lg.gain.setValueAtTime(.035,c.currentTime);lg.gain.exponentialRampToValueAtTime(.001,c.currentTime+.22);
+    l.connect(lg);lg.connect(c.destination);l.start();l.stop(c.currentTime+.23);
+  }
+  step++;
+}
 function go(p){document.querySelectorAll('.sec').forEach(e=>e.classList.remove('on'));document.getElementById('p-'+p).classList.add('on');document.getElementById('mn').classList.remove('open')}
-function togS(){let b=document.getElementById('sb');sOn=!sOn;b.textContent=sOn?'SIDE: ON':'SIDE: OFF';b.classList.toggle('off',!sOn)}
+function togS(){let b=document.getElementById('sb');bgmOn=!bgmOn;b.textContent=bgmOn?'BGM: ON':'BGM: OFF';b.classList.toggle('off',!bgmOn)}
 function togM(){document.getElementById('mn').classList.toggle('open')}
 function run(){let t=document.getElementById('tx'),a=document.getElementById('ac'),w="CODE ECLIPSE",i=0;t.textContent="";a.classList.remove('on');clearInterval(tm);ac();tm=setInterval(()=>{if(i<w.length){t.textContent+=w[i];if(w[i]!==" ")mDat(i);i++}else{clearInterval(tm);a.classList.add('on')}},170)}
 function renderC(f){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('act',b.textContent===f));document.getElementById('clist').innerHTML=chars.filter(x=>f==='전체'||x.f===f).map(x=>`<div class="card"><span>[${x.f}]</span><h3>${x.n}</h3><p>${x.d}</p></div>`).join('')}
@@ -97,7 +114,7 @@ window.onload=()=>{
   for(let i=1;i<=9;i++)document.getElementById('wlist').innerHTML+=`<img src="${i}.png" alt="${i}">`;
   document.getElementById('ftabs').innerHTML=facs.map(f=>`<button class="tab" onclick="mBtn();renderC('${f}')">${f}</button>`).join('');
   document.getElementById('flist').innerHTML=facs.slice(1).map((f,i)=>`<div class="card"><span>SECTOR 0${i+1}</span><h3>${f}</h3><p>${f} 세력 데이터.</p></div>`).join('');
-  renderC('전체');
+  renderC('전체');setInterval(playBgm,260);
   let p=0,iv=setInterval(()=>{p+=5;document.getElementById('lfill').style.width=p+'%';document.getElementById('ltxt').textContent=`DOWNLOADING... ${p}%`;if(p%15===0)mDat(p);if(p>=100){clearInterval(iv);setTimeout(()=>{document.getElementById('ld').classList.add('hide');document.getElementById('app').classList.add('on');setTimeout(()=>{document.getElementById('sh').classList.add('boot');setTimeout(run,450)},700)},250)}},65);
 };
 ['pointerdown','keydown','touchstart'].forEach(e=>document.addEventListener(e,()=>ac(),{once:1}));
