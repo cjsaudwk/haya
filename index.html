@@ -277,7 +277,11 @@ function om(id){
     $('mcm').innerHTML=`<div style="text-align:center;padding:.4rem 0"><div style="color:#ff003c;margin-bottom:.5rem">🔒 보안 프로토콜에 의해 전투 데이터가 봉인되어 있습니다.</div><button class="bred" onclick="snd(1);openHk('jan')">🔒 [ 전투 데이터 해킹 ]</button></div>`;
     $('mbt').innerHTML=E.map((e,i)=>i===0?`<button class="ebtn act" onclick="snd(1);se('h',0,this)">${e}</button>`:`<button class="ebtn lck" onclick="snd(4,10)">🔒 ${e}</button>`).join('');
   }else{
-    $('mcm').textContent = (id==='h') ? '[중력 조작 & 공간 조작] 인조인간 에레보스가 사용하던 중력 제어 능력의 원본이자 완벽한 상위 호환. 중력의 증폭과 블랙홀 생성은 물론, 3차원 공간 자체를 비틀고 절단하며 좌표를 왜곡하는 절대적인 권능을 구사한다.' : x.cm;
+    if(id==='h'){
+      $('mcm').innerHTML=`<div>[중력 조작 & 공간 조작] 인조인간 에레보스가 사용하던 중력 제어 능력의 원본이자 완벽한 상위 호환. 중력의 증폭과 블랙홀 생성은 물론, 3차원 공간 자체를 비틀고 절단하며 좌표를 왜곡하는 절대적인 권능을 구사한다.</div><div style="margin-top:.7rem;text-align:right"><button class="b1" style="padding:5px 10px;font-size:.78rem" onclick="snd(1);openHk('jan')">🔓 1급 기밀 기록 다시 보기</button></div>`;
+    }else{
+      $('mcm').textContent=x.cm;
+    }
     $('mbt').innerHTML=E.map((e,i)=>`<button class="ebtn${i?'':' act'}" onclick="snd(1);se('${id}',${i},this)">${e}</button>`).join('');
   }
   se(id,0);
