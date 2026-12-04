@@ -1,55 +1,3 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>CODE ECLIPSE</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
-body{font-family:monospace;background:#000;color:#e0f7fa;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
-#ld,#md,#hk{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:999;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:opacity 1s}
-#ld.hide{opacity:0;pointer-events:none}#md,#hk{display:none;z-index:200;padding:1rem}#md.on,#hk.on{display:flex}
-.bar{width:min(75vw,320px);height:6px;background:rgba(0,243,255,.15);border:1px solid #00f3ff;margin-top:10px}
-.fill{width:0;height:100%;background:#00f3ff;box-shadow:0 0 12px #00f3ff}
-.rbar{border-color:#ff003c;background:rgba(255,0,60,.15)}.rfill{background:#ff003c;box-shadow:0 0 15px #ff003c}
-#app{flex:1;display:flex;flex-direction:column;background:#090910 radial-gradient(circle at 50% 45%,rgba(0,243,255,.15),transparent 60%);opacity:0;transition:opacity 1.2s}
-#app.on{opacity:1}
-header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:rgba(13,13,26,.92);border-bottom:2px solid #00f3ff;position:sticky;top:0;z-index:100}
-.logo{display:flex;align-items:center;gap:8px;cursor:pointer;color:#00f3ff;font-size:1.2rem;font-weight:bold}
-.logo img{height:32px;filter:drop-shadow(0 0 6px #00f3ff)}
-button{font:bold .88rem monospace;padding:8px 14px;cursor:pointer;transition:.2s}
-.menu,.b2{background:rgba(255,0,127,.18);color:#ff007f;border:1.5px solid #ff007f}
-.b1{background:rgba(0,243,255,.18);color:#00f3ff;border:1.5px solid #00f3ff}
-.bred{background:rgba(255,0,60,.2);color:#ff003c;border:1.5px solid #ff003c;box-shadow:0 0 15px rgba(255,0,60,.4)}
-nav{position:fixed;top:60px;right:20px;background:#0d0d1a;border:1px solid #ff007f;display:none;flex-direction:column;min-width:180px;z-index:99}
-nav.open{display:flex}nav a{padding:13px 18px;border-bottom:1px solid rgba(255,0,127,.2);cursor:pointer}
-main{flex:1;display:flex;justify-content:center;align-items:center;padding:1.2rem}
-.sec{display:none;width:100%;justify-content:center;align-items:center;flex-direction:column;gap:2rem}.sec.on{display:flex}
-.sheet{width:min(94vw,720px);padding:3rem 1.2rem;background:linear-gradient(135deg,rgba(0,243,255,.15),rgba(0,168,255,.05));border:1.5px solid #00f3ff;box-shadow:0 0 35px rgba(0,243,255,.35);display:flex;flex-direction:column;align-items:center;text-align:center;opacity:0;transform:scaleY(.05);transition:.7s}
-.sheet.boot{opacity:1;transform:scale(1)}
-.title{font-size:clamp(1.5rem,5vw,3.1rem);font-weight:900;color:#fff;text-shadow:0 0 15px #00f3ff;letter-spacing:.22em;min-height:1.4em;margin-bottom:1.5rem}
-.cur{display:inline-block;width:10px;height:1em;background:#00f3ff;animation:blk .7s infinite}@keyframes blk{50%{opacity:0}}
-.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;opacity:0;pointer-events:none;transition:.4s}.acts.on{opacity:1;pointer-events:auto}
-.box,.mbox{width:min(95vw,920px);background:rgba(13,13,26,.94);border:1.5px solid #00f3ff;padding:1.4rem;scroll-margin-top:75px}
-.mbox{max-width:620px;max-height:92vh;overflow-y:auto}
-.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(0,243,255,.3);padding-bottom:.8rem;margin-bottom:1.2rem}
-.web-list{display:flex;flex-direction:column;align-items:center}.web-list img{width:100%;max-width:640px}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.2rem}
-.tab{background:rgba(0,243,255,.08);color:#94a3b8;border:1px solid rgba(0,243,255,.4);padding:7px 12px;font-size:.82rem}.tab.act{background:#00f3ff;color:#090910}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem}
-.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
-.card{background:rgba(0,243,255,.05);border:1px solid #ff007f;padding:1rem;text-align:center;cursor:pointer}
-.wcard{text-align:left;cursor:default;line-height:1.6;font-size:.88rem}
-.card h3{color:#ff007f;margin-bottom:.6rem;font-size:1.05rem}
-.card img,.m-top img{width:100%;aspect-ratio:3/4;object-fit:cover;border:1px solid rgba(0,243,255,.3);background:#000}
-.ecl-free{margin-top:1.5rem;padding:.5rem 0;border-top:1px dashed rgba(0,243,255,.4);line-height:1.7;font-size:.92rem}
-.ecl-free h3{color:#00f3ff;font-size:1.15rem;margin-bottom:.5rem;text-shadow:0 0 8px rgba(0,243,255,.5)}
-.lock-box{margin-top:1.2rem;padding:1.2rem;border:1.5px solid #ff007f;background:rgba(255,0,127,.08);text-align:center;cursor:pointer;transition:.25s}
-.lock-box:hover{box-shadow:0 0 20px rgba(255,0,127,.5);transform:scale(1.01)}
-.hk-modal{width:min(92vw,480px);background:#09050d;border:2px solid #ff003c;padding:2rem 1.5rem;text-align:center;box-shadow:0 0 40px rgba(255,0,60,.45);transform:scale(.85);animation:pop .3s forwards}
-@keyframes pop{to{transform:scale(1)}}
-.m-top{display:flex;gap:1.2rem;align-items:center;margin-bottom:1rem}.m-top img{width:150px;border-color:#ff007f}
-.m-stat p{margin:.4rem 0;font-size:.9rem}.m-stat span{color:#00f3ff;font-weight:bold}
-.m-desc{border:1px solid rgba(0,243,255,.3);background:rgba(0,243,255,.05);padding:.9rem;font-size:.88rem;line-height:1.5;margin-bottom:1rem}
-.m-btns{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.ebtn{background:rgba(255,0,127,.1);color:#e0f7fa;border:1px solid rgba(255,0,127,.5);padding:6px 4px;font-size:.78rem}.ebtn.act{background:#ff007f;color:#fff}
-</style></head>
 <body>
 <div id="ld"><button id="sb" class="b1" onclick="st()">[ SYSTEM ACCESS ]</button>
 <div id="pb" style="display:none;flex-direction:column;align-items:center"><div id="lt" style="color:#00f3ff;letter-spacing:2px">DOWNLOADING... 0%</div><div class="bar"><div class="fill" id="lf"></div></div></div></div>
@@ -104,7 +52,6 @@ main{flex:1;display:flex;justify-content:center;align-items:center;padding:1.2re
 <div class="m-top"><img id="mim"><div class="m-stat"><p><span>세력:</span> <i id="mfc"></i></p><p><span>나이:</span> <i id="mag"></i></p><p><span>성별:</span> <i id="mgn"></i></p><p><span>역할:</span> <i id="mrl"></i></p></div></div>
 <div class="m-desc" id="mds"></div><div class="m-btns" id="mbt"></div>
 </div></div>
-
 <script>
 let c,tm,hkDone=0,F=['전체','제로 라인','나우 유 씨미','판테온 코퍼레이션','파이트 클럽','네온 이카루스','무소속'],E=['기본','기쁨','분노','슬픔','놀람','경멸','설렘','전투','부상','키스'];
 const C=[
@@ -191,3 +138,5 @@ function rc(f){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('
 function om(id){let x=C.find(v=>v.id===id);mnm.textContent=x.n;mfc.textContent=x.f;mag.textContent=x.a;mgn.textContent=x.g;mrl.textContent=x.r;mds.textContent=x.d;mbt.innerHTML=E.map((e,i)=>`<button class="ebtn${i?'':' act'}" onclick="snd(1);se('${id}',${i},this)">${e}</button>`).join('');se(id,0);md.classList.add('on')}
 function se(id,i,b){if(b){document.querySelectorAll('.ebtn').forEach(x=>x.classList.remove('act'));b.classList.add('act')}let n=id==='g'?(i===7?2:i===8?3:1):i+1;mim.dataset.t='';mim.onerror=()=>ie(mim);mim.src=`${id}${n}.png`}
 function st(){snd(1);sb.style.display='none';pb.style.display='flex';let p=0,iv=setInterval(()=>{p+=5;lf.style.width=p+'%';lt.textContent=`DOWNLOADING... ${p}%`;if(p%10===0)snd(2,p);if(p>=100){clearInterval(iv);setTimeout(()=>{ld.classList.add('hide');app.classList.add('on');setTimeout(()=>{sh.classList.add('boot');setTimeout(run,450)},700)},250)}},65)}
+window.onload=()=>{for(let i=1;i<=9;i++)wl.innerHTML+=`<img src="${i}.png" onerror="ie(this)">`;ft.innerHTML=F.map(f=>`<button class="tab" onclick="snd(1);rc('${f}')">${f}</button>`).join('');fl.innerHTML=F.slice(1).map((f,i)=>`<div class="card" style="cursor:default"><span>SECTOR 0${i+1}</span><h3>${f}</h3><p>${f} 세력 데이터.</p></div>`).join('');rc('전체')};
+</script></body></html>
