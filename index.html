@@ -77,7 +77,7 @@ main{flex:1;display:flex;justify-content:center;align-items:center;padding:1.2re
 <div id="pb" style="display:none;flex-direction:column;align-items:center"><div id="lt" style="color:#00f3ff;letter-spacing:2px">DOWNLOADING... 0%</div><div class="bar"><div class="fill" id="lf"></div></div></div></div>
 
 <div id="app">
-<header><div class="logo" onclick="snd(1);go('home')"><img src="code.png"><span>CODE</span></div><button class="menu" onclick="snd(1);mn.classList.toggle('open')">메뉴 ☰</button></header>
+<header><div class="logo" onclick="snd(1);go('home')"><img src="code.png"><span>CODE</span></div><button class="menu" onclick="snd(1);togM()">메뉴 ☰</button></header>
 <nav id="mn"><a onclick="snd(1);go('home')">메인 화면</a><a onclick="snd(1);go('all','b-ecl')">코드:이클립스</a><a onclick="snd(1);go('all','b-wld')">세계관</a><a onclick="snd(1);go('all','b-fac')">세력</a><a onclick="snd(1);go('all','b-chr')">캐릭터 보기</a><a onclick="snd(1);go('all','b-web')">프롤로그 웹툰</a></nav>
 
 <main>
@@ -137,8 +137,8 @@ main{flex:1;display:flex;justify-content:center;align-items:center;padding:1.2re
   </div>
 </div>
 
-<div id="md" onclick="if(event.target===this){snd(1);md.classList.remove('on')}"><div class="mbox">
-<div class="top"><h2 id="mnm" style="color:#ff007f"></h2><button class="b1" onclick="snd(1);md.classList.remove('on')">✕ 닫기</button></div>
+<div id="md" onclick="if(event.target===this){snd(1);closeMd()}"><div class="mbox">
+<div class="top"><h2 id="mnm" style="color:#ff007f"></h2><button class="b1" onclick="snd(1);closeMd()">✕ 닫기</button></div>
 <div class="m-top"><img id="mim"><div class="m-stat"><p><span>세력:</span> <i id="mfc"></i></p><p><span>나이:</span> <i id="mag"></i></p><p><span>성별:</span> <i id="mgn"></i></p><p><span>역할:</span> <i id="mrl"></i></p></div></div>
 <div class="m-desc" id="mds"></div>
 <div style="border:1px solid #ff007f;background:rgba(255,0,127,.08);padding:.85rem;margin-bottom:1rem;font-size:.88rem;line-height:1.6">
@@ -177,8 +177,9 @@ const rawC = [
 'q|모놀|6|22세|남성|안티히어로|스스로를 정의의 히어로라 자칭하지만, 매사에 의욕 없이 나른하고 대충 살아가는 듯한 태도와 흐트러진 생김새를 지닌 청년. 무고한 시민이 위험에 처하면 귀찮아하면서도 결국 구해주지만, 구해준 직후 그 시민의 돈까지 슬쩍 털어가는 모순적이고 아이러니한 안티히어로다. 현실에 동떨어진 자기만의 세계에 빠져 있으며, "Ain’t No Mountain High Enough", "This Love", "Come and Get Your Love" 같은 아주 오래된 올드팝 명곡들을 즐겨 듣는다.|[대지 조작] 대지의 흙과 암석을 자유롭게 다루는 능력자. 지면에서 거대한 흙의 손을 솟구치게 해 적을 움켜쥐거나 내리치며, 지반 자체를 뒤흔드는 국지적 지각 변동을 일으켜 전장을 붕괴시킨다.',
 'r|크루소|6|23세|여성|최초의 사이버 사이코|세상에 이클립스가 풀린 직후 약물을 과다 복용해 탄생한 인류 최초의 사이버 사이코. 이미 정신이 한계치를 넘어 망가졌음에도 불구하고 지금도 여전히 이클립스를 음료수처럼 마셔대며, 마치 이 세계가 가상임을 아는 듯 제4의 벽을 넘나드는 기괴하고 초월적인 말투를 사용한다.|[무한 회전 톱니바퀴] 허공에 고속으로 무한 회전하는 순수 에너지 형태의 톱니바퀴를 다수 생성하고 사출하여, 경로상의 모든 장애물과 적들을 잔혹하게 갈아버린다.'
 ];
-
+<script>
 const C = rawC.map(s=>{let v=s.split('|');return{id:v[0],n:v[1],f:F[v[2]],a:v[3],g:v[4],r:v[5],d:v[6],cm:v[7]}});
+const $=id=>document.getElementById(id);
 
 function snd(t,v=0){
   try{
@@ -199,18 +200,21 @@ function ie(e){
   else if(e.dataset.t==1){e.dataset.t=2;e.src=e.src.replace('.jpg','.webp')}
 }
 
+function togM(){$('mn').classList.toggle('open')}
+function closeMd(){$('md').classList.remove('on')}
+
 function go(p,t){
   document.querySelectorAll('.sec').forEach(e=>e.classList.remove('on'));
-  document.getElementById('p-'+p).classList.add('on');
-  mn.classList.remove('open');
-  if(t)setTimeout(()=>document.getElementById(t).scrollIntoView(),30);
+  $('p-'+p).classList.add('on');
+  $('mn').classList.remove('open');
+  if(t)setTimeout(()=>$(t).scrollIntoView(),30);
   else window.scrollTo(0,0);
 }
 
 function openHk(mode){
   hkMode=mode;
-  hk.classList.add('on');
-  const box=document.getElementById('hk-box'),btn=document.getElementById('hk-btn'),sub=document.getElementById('hk-sub'),prg=document.getElementById('hk-prg'),res=document.getElementById('hk-res'),tit=document.getElementById('hk-tit'),dat=document.getElementById('hk-data');
+  $('hk').classList.add('on');
+  const box=$('hk-box'),btn=$('hk-btn'),sub=$('hk-sub'),prg=$('hk-prg'),res=$('hk-res'),tit=$('hk-tit'),dat=$('hk-data');
   dat.innerHTML = mode==='ecl'
     ? `[기밀 기록 #088] 사실 이클립스는 판테온 코퍼레이션에서 만든 것이 아니다. 사이비 종교 <b>'네온 이카루스'</b>에 숨어 있는 <b>네코네 박사</b>가 개발한 약물이다. 현재 불법으로 거래되고 있으며, 이를 통해 <b>판테온은 막대한 돈을</b>, <b>네온 이카루스는 신도와 종교의 세력</b>을 키우고 있다.`
     : `[1급 기밀 // 코드명: 야누스] 판테온 코퍼레이션의 사장 <b>'에레보스'</b>는 사실 비서 <b>야누스가 직접 설계하고 원격 조종하는 정밀 안드로이드(로봇)</b>이며, 판테온 코퍼레이션의 실질적인 진정한 보스는 바로 <b>야누스</b> 본인이다.`;
@@ -221,62 +225,101 @@ function openHk(mode){
     box.classList.remove('hk-open');tit.textContent='ENCRYPTED ARCHIVE';tit.style.color='#ff003c';
     sub.textContent='보안 등급 1급 기밀 데이터입니다. 강제 해킹을 시도하시겠습니까?';
     sub.style.display='block';btn.style.display='inline-block';prg.style.display='none';res.style.display='none';
-    document.getElementById('hk-fill').style.width='0%';
+    $('hk-fill').style.width='0%';
   }
 }
 
 function runHk(){
   snd(4,20);
-  document.getElementById('hk-btn').style.display='none';
-  document.getElementById('hk-sub').textContent='보안 방화벽 돌파 시도 중...';
-  document.getElementById('hk-prg').style.display='flex';
+  $('hk-btn').style.display='none';
+  $('hk-sub').textContent='보안 방화벽 돌파 시도 중...';
+  $('hk-prg').style.display='flex';
   let p=0,iv=setInterval(()=>{
     p+=4;
-    document.getElementById('hk-fill').style.width=p+'%';
-    document.getElementById('hk-txt').textContent=`해킹중... ${p}%`;
+    $('hk-fill').style.width=p+'%';
+    $('hk-txt').textContent=`해킹중... ${p}%`;
     if(p%8===0)snd(4,p);
     if(p>=100){
       clearInterval(iv);hkDone[hkMode]=1;
-      document.getElementById('hk-box').classList.add('hk-open');
-      document.getElementById('hk-tit').textContent='ACCESS GRANTED';
-      document.getElementById('hk-tit').style.color='#00f3ff';
-      document.getElementById('hk-sub').style.display='none';
-      document.getElementById('hk-prg').style.display='none';
-      document.getElementById('hk-res').style.display='block';
+      $('hk-box').classList.add('hk-open');
+      $('hk-tit').textContent='ACCESS GRANTED';
+      $('hk-tit').style.color='#00f3ff';
+      $('hk-sub').style.display='none';
+      $('hk-prg').style.display='none';
+      $('hk-res').style.display='block';
     }
   },60);
 }
 
 function closeHk(){
-  hk.classList.remove('on');
+  $('hk').classList.remove('on');
   if(hkMode==='jan' && hkDone.jan) om('h');
 }
 
-function run(){let w="CODE ECLIPSE",i=0;tx.textContent="";ac.classList.remove('on');clearInterval(tm);tm=setInterval(()=>{if(i<w.length){tx.textContent+=w[i];if(w[i]!==" ")snd(3);i++}else{clearInterval(tm);ac.classList.add('on')}},150)}
-function rc(f){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('act',b.textContent===f));cl.innerHTML=C.filter(x=>f==='전체'||x.f===f).map(x=>`<div class="card" onclick="snd(1);om('${x.id}')"><h3>${x.n}</h3><img src="${x.id}1.png" onerror="ie(this)"></div>`).join('')}
+function run(){
+  let w="CODE ECLIPSE",i=0;
+  $('tx').textContent="";
+  $('ac').classList.remove('on');
+  clearInterval(tm);
+  tm=setInterval(()=>{
+    if(i<w.length){$('tx').textContent+=w[i];if(w[i]!==" ")snd(3);i++}
+    else{clearInterval(tm);$('ac').classList.add('on')}
+  },150);
+}
+
+function rc(f){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('act',b.textContent===f));
+  $('cl').innerHTML=C.filter(x=>f==='전체'||x.f===f).map(x=>`<div class="card" onclick="snd(1);om('${x.id}')"><h3>${x.n}</h3><img src="${x.id}1.png" onerror="ie(this)"></div>`).join('');
+}
 
 function om(id){
   let x=C.find(v=>v.id===id);
-  mnm.textContent=x.n;mfc.textContent=x.f;mag.textContent=x.a;mgn.textContent=x.g;mrl.textContent=x.r;mds.textContent=x.d;
+  $('mnm').textContent=x.n;$('mfc').textContent=x.f;$('mag').textContent=x.a;$('mgn').textContent=x.g;$('mrl').textContent=x.r;$('mds').textContent=x.d;
   if(id==='h' && !hkDone.jan){
-    mcm.innerHTML=`<div style="text-align:center;padding:.4rem 0"><div style="color:#ff003c;margin-bottom:.5rem">🔒 보안 프로토콜에 의해 전투 데이터가 봉인되어 있습니다.</div><button class="bred" onclick="snd(1);openHk('jan')">🔒 [ 전투 데이터 해킹 ]</button></div>`;
-    mbt.innerHTML=E.map((e,i)=>i===0?`<button class="ebtn act" onclick="snd(1);se('h',0,this)">${e}</button>`:`<button class="ebtn lck" onclick="snd(4,10)">🔒 ${e}</button>`).join('');
+    $('mcm').innerHTML=`<div style="text-align:center;padding:.4rem 0"><div style="color:#ff003c;margin-bottom:.5rem">🔒 보안 프로토콜에 의해 전투 데이터가 봉인되어 있습니다.</div><button class="bred" onclick="snd(1);openHk('jan')">🔒 [ 전투 데이터 해킹 ]</button></div>`;
+    $('mbt').innerHTML=E.map((e,i)=>i===0?`<button class="ebtn act" onclick="snd(1);se('h',0,this)">${e}</button>`:`<button class="ebtn lck" onclick="snd(4,10)">🔒 ${e}</button>`).join('');
   }else{
-    mcm.textContent = (id==='h') ? '[중력 조작 & 공간 조작] 인조인간 에레보스가 사용하던 중력 제어 능력의 원본이자 완벽한 상위 호환. 중력의 증폭과 블랙홀 생성은 물론, 3차원 공간 자체를 비틀고 절단하며 좌표를 왜곡하는 절대적인 권능을 구사한다.' : x.cm;
-    mbt.innerHTML=E.map((e,i)=>`<button class="ebtn${i?'':' act'}" onclick="snd(1);se('${id}',${i},this)">${e}</button>`).join('');
+    $('mcm').textContent = (id==='h') ? '[중력 조작 & 공간 조작] 인조인간 에레보스가 사용하던 중력 제어 능력의 원본이자 완벽한 상위 호환. 중력의 증폭과 블랙홀 생성은 물론, 3차원 공간 자체를 비틀고 절단하며 좌표를 왜곡하는 절대적인 권능을 구사한다.' : x.cm;
+    $('mbt').innerHTML=E.map((e,i)=>`<button class="ebtn${i?'':' act'}" onclick="snd(1);se('${id}',${i},this)">${e}</button>`).join('');
   }
-  se(id,0);md.classList.add('on');
+  se(id,0);
+  $('md').classList.add('on');
 }
 
 function se(id,i,b){
   if(id==='h' && !hkDone.jan && i>0) return;
   if(b){document.querySelectorAll('.ebtn').forEach(x=>x.classList.remove('act'));b.classList.add('act')}
   let n=id==='g'?(i===7?2:i===8?3:1):i+1;
-  mim.dataset.t='';mim.onerror=()=>ie(mim);mim.src=`${id}${n}.png`;
+  let im=$('mim');
+  im.dataset.t='';im.onerror=()=>ie(im);im.src=`${id}${n}.png`;
 }
 
-function st(){snd(1);sb.style.display='none';pb.style.display='flex';let p=0,iv=setInterval(()=>{p+=5;lf.style.width=p+'%';lt.textContent=`DOWNLOADING... ${p}%`;if(p%10===0)snd(2,p);if(p>=100){clearInterval(iv);setTimeout(()=>{ld.classList.add('hide');app.classList.add('on');setTimeout(()=>{sh.classList.add('boot');setTimeout(run,450)},700)},250)}},65)}
-window.onload=()=>{for(let i=1;i<=9;i++)wl.innerHTML+=`<img src="${i}.png" onerror="ie(this)">`;ft.innerHTML=F.map(f=>`<button class="tab" onclick="snd(1);rc('${f}')">${f}</button>`).join('');fl.innerHTML=F.slice(1).map((f,i)=>`<div class="txt-item"><span>SECTOR 0${i+1}</span><h3>${f}</h3><p>${fDesc[i]}</p></div>`).join('');rc('전체')};
+function st(){
+  snd(1);
+  $('sb').style.display='none';
+  $('pb').style.display='flex';
+  let p=0,iv=setInterval(()=>{
+    p+=5;
+    $('lf').style.width=p+'%';
+    $('lt').textContent=`DOWNLOADING... ${p}%`;
+    if(p%10===0)snd(2,p);
+    if(p>=100){
+      clearInterval(iv);
+      setTimeout(()=>{
+        $('ld').classList.add('hide');
+        $('app').classList.add('on');
+        setTimeout(()=>{$('sh').classList.add('boot');setTimeout(run,450)},700);
+      },250);
+    }
+  },65);
+}
+
+window.onload=()=>{
+  for(let i=1;i<=9;i++)$('wl').innerHTML+=`<img src="${i}.png" onerror="ie(this)">`;
+  $('ft').innerHTML=F.map(f=>`<button class="tab" onclick="snd(1);rc('${f}')">${f}</button>`).join('');
+  $('fl').innerHTML=F.slice(1).map((f,i)=>`<div class="txt-item"><span>SECTOR 0${i+1}</span><h3>${f}</h3><p>${fDesc[i]}</p></div>`).join('');
+  rc('전체');
+};
 </script>
 </body>
 </html>
