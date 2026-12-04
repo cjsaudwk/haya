@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>CODE ECLIPSE</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
 body{font-family:monospace;background:#000;color:#e0f7fa;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
 #ld,#md{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:999;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:opacity 1s}
 #ld.hide{opacity:0;pointer-events:none}#md{display:none;z-index:200;padding:1rem}#md.on{display:flex}
@@ -17,17 +17,17 @@ button{font:bold .88rem monospace;padding:8px 14px;cursor:pointer;transition:.2s
 .b1{background:rgba(0,243,255,.18);color:#00f3ff;border:1.5px solid #00f3ff}
 nav{position:fixed;top:60px;right:20px;background:#0d0d1a;border:1px solid #ff007f;display:none;flex-direction:column;min-width:180px;z-index:99}
 nav.open{display:flex}nav a{padding:13px 18px;border-bottom:1px solid rgba(255,0,127,.2);cursor:pointer}
-main{flex:1;display:flex;justify-content:center;align-items:center;padding:1rem}
-.sec{display:none;width:100%;justify-content:center;align-items:center;flex-direction:column}.sec.on{display:flex}
+main{flex:1;display:flex;justify-content:center;align-items:center;padding:1.2rem}
+.sec{display:none;width:100%;justify-content:center;align-items:center;flex-direction:column;gap:2rem}.sec.on{display:flex}
 .sheet{width:min(94vw,720px);padding:3rem 1.2rem;background:linear-gradient(135deg,rgba(0,243,255,.15),rgba(0,168,255,.05));border:1.5px solid #00f3ff;box-shadow:0 0 35px rgba(0,243,255,.35);display:flex;flex-direction:column;align-items:center;text-align:center;opacity:0;transform:scaleY(.05);transition:.7s}
 .sheet.boot{opacity:1;transform:scale(1)}
 .title{font-size:clamp(1.5rem,5vw,3.1rem);font-weight:900;color:#fff;text-shadow:0 0 15px #00f3ff;letter-spacing:.22em;min-height:1.4em;margin-bottom:1.5rem}
 .cur{display:inline-block;width:10px;height:1em;background:#00f3ff;animation:blk .7s infinite}@keyframes blk{50%{opacity:0}}
 .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;opacity:0;pointer-events:none;transition:.4s}.acts.on{opacity:1;pointer-events:auto}
-.box,.mbox{width:min(95vw,920px);background:rgba(13,13,26,.94);border:1.5px solid #00f3ff;padding:1.4rem}
+.box,.mbox{width:min(95vw,920px);background:rgba(13,13,26,.94);border:1.5px solid #00f3ff;padding:1.4rem;scroll-margin-top:75px}
 .mbox{max-width:620px;max-height:92vh;overflow-y:auto}
 .top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(0,243,255,.3);padding-bottom:.8rem;margin-bottom:1.2rem}
-.web-list{display:flex;flex-direction:column;align-items:center;max-height:72vh;overflow-y:auto}.web-list img{width:100%;max-width:640px}
+.web-list{display:flex;flex-direction:column;align-items:center}.web-list img{width:100%;max-width:640px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.2rem}
 .tab{background:rgba(0,243,255,.08);color:#94a3b8;border:1px solid rgba(0,243,255,.4);padding:7px 12px;font-size:.82rem}.tab.act{background:#00f3ff;color:#090910}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem}
@@ -44,13 +44,15 @@ main{flex:1;display:flex;justify-content:center;align-items:center;padding:1rem}
 <div id="ld"><button id="sb" class="b1" onclick="st()">[ SYSTEM ACCESS ]</button>
 <div id="pb" style="display:none;flex-direction:column;align-items:center"><div id="lt" style="color:#00f3ff;letter-spacing:2px">DOWNLOADING... 0%</div><div class="bar"><div class="fill" id="lf"></div></div></div></div>
 <div id="app"><header><div class="logo" onclick="snd(1);go('home')"><img src="code.png"><span>CODE</span></div><button class="menu" onclick="snd(1);mn.classList.toggle('open')">메뉴 ☰</button></header>
-<nav id="mn"><a onclick="snd(1);go('home')">메인 화면</a><a onclick="snd(1);go('wld')">코드:이클립스</a><a onclick="snd(1);go('web')">프롤로그 웹툰</a><a onclick="snd(1);go('chr')">캐릭터 보기</a><a onclick="snd(1);go('fac')">세력</a></nav>
+<nav id="mn"><a onclick="snd(1);go('home')">메인 화면</a><a onclick="snd(1);go('all','b-wld')">코드:이클립스</a><a onclick="snd(1);go('all','b-fac')">세력</a><a onclick="snd(1);go('all','b-chr')">캐릭터 보기</a><a onclick="snd(1);go('all','b-web')">프롤로그 웹툰</a></nav>
 <main>
-<section id="p-home" class="sec on"><div class="sheet" id="sh"><div class="title"><span id="tx"></span><span class="cur"></span></div><div id="ac" class="acts"><button class="b1" onclick="snd(1);go('web')">프롤로그 웹툰 보기</button><button class="b2" onclick="snd(1);go('wld')">세계관 보기</button></div></div></section>
-<section id="p-web" class="sec"><div class="box"><div class="top"><h2 style="color:#00f3ff">// 프롤로그 웹툰</h2><button class="b1" onclick="snd(1);go('home')">◀ 메인</button></div><div class="web-list" id="wl"></div></div></section>
-<section id="p-wld" class="sec"><div class="box"><div class="top"><h2 style="color:#00f3ff">// 코드:이클립스</h2><button class="b1" onclick="snd(1);go('home')">◀ 메인</button></div><div class="grid"><div class="card" style="cursor:default"><h3>01. 배경 도시</h3><p>네온 에너지와 거대 데이터가 지배하는 미래 도시의 이클립스 구역.</p></div><div class="card" style="cursor:default"><h3>02. CODE ECLIPSE</h3><p>시스템의 균열 속에서 발견되어 해독되는 금기된 프로토콜.</p></div></div></div></section>
-<section id="p-chr" class="sec"><div class="box"><div class="top"><h2 style="color:#00f3ff">// 캐릭터 보기</h2><button class="b1" onclick="snd(1);go('home')">◀ 메인</button></div><div class="tabs" id="ft"></div><div class="grid" id="cl"></div></div></section>
-<section id="p-fac" class="sec"><div class="box"><div class="top"><h2 style="color:#00f3ff">// 주요 세력</h2><button class="b1" onclick="snd(1);go('home')">◀ 메인</button></div><div class="grid" id="fl"></div></div></section>
+<section id="p-home" class="sec on"><div class="sheet" id="sh"><div class="title"><span id="tx"></span><span class="cur"></span></div><div id="ac" class="acts"><button class="b1" onclick="snd(1);go('all','b-web')">프롤로그 웹툰 보기</button><button class="b2" onclick="snd(1);go('all','b-wld')">세계관 보기</button></div></div></section>
+<section id="p-all" class="sec">
+  <div id="b-wld" class="box"><div class="top"><h2 style="color:#00f3ff">// 코드:이클립스</h2><button class="b1" onclick="snd(1);go('home')">◀ 메인</button></div><div class="grid"><div class="card" style="cursor:default"><h3>01. 배경 도시</h3><p>네온 에너지와 거대 데이터가 지배하는 미래 도시의 이클립스 구역.</p></div><div class="card" style="cursor:default"><h3>02. CODE ECLIPSE</h3><p>시스템의 균열 속에서 발견되어 해독되는 금기된 프로토콜.</p></div></div></div>
+  <div id="b-fac" class="box"><div class="top"><h2 style="color:#00f3ff">// 주요 세력</h2></div><div class="grid" id="fl"></div></div>
+  <div id="b-chr" class="box"><div class="top"><h2 style="color:#00f3ff">// 캐릭터 보기</h2></div><div class="tabs" id="ft"></div><div class="grid" id="cl"></div></div>
+  <div id="b-web" class="box"><div class="top"><h2 style="color:#00f3ff">// 프롤로그 웹툰</h2></div><div class="web-list" id="wl"></div></div>
+</section>
 </main></div>
 <div id="md" onclick="if(event.target===this){snd(1);md.classList.remove('on')}"><div class="mbox">
 <div class="top"><h2 id="mnm" style="color:#ff007f"></h2><button class="b1" onclick="snd(1);md.classList.remove('on')">✕ 닫기</button></div>
@@ -60,24 +62,24 @@ main{flex:1;display:flex;justify-content:center;align-items:center;padding:1rem}
 <script>
 let c,tm,F=['전체','제로 라인','나우 유 씨미','판테온 코퍼레이션','파이트 클럽','네온 이카루스','무소속'],E=['기본','기쁨','분노','슬픔','놀람','경멸','설렘','전투','부상','키스'];
 const C=[
-'A|이로하|1|미상|미상|선봉 요원|제로 라인 소속 핵심 요원.',
-'B|화이트|1|미상|미상|전술 지원|제로 라인 소속 백색의 요원.',
-'C|Bit-8|1|미상|미상|오퍼레이터|제로 라인 데이터 분석 및 해킹 담당.',
-'D|베스퍼|2|미상|미상|잠입 요원|나우 유 씨미 소속 그림자 정보원.',
-'E|에스트|2|미상|미상|환영술사|나우 유 씨미 소속 위장 전문가.',
-'F|크로|2|미상|미상|암살자|나우 유 씨미 소속 기습 특화 요원.',
-'G|에레보스|3|미상|미상|특수 집행관|판테온 코퍼레이션의 어둠을 담당.',
-'H|야누스|3|미상|미상|총괄 관리자|판테온 코퍼레이션 이면 관리자.',
-'I|니드호그|3|미상|미상|보안 국장|판테온 코퍼레이션 최정예 무력 담당.',
-'J|오시리스|3|미상|미상|수석 연구원|판테온 코퍼레이션 금기 기술 개발자.',
-'K|바쿠스|4|미상|미상|투기장 지배자|지하 투기장 파이트 클럽의 강자.',
-'L|마그니|4|미상|미상|격투가|압도적 완력을 자랑하는 클럽 전사.',
-'M|헬리오스|5|미상|미상|지휘관|네온 이카루스를 이끄는 태양의 리더.',
-'N|솔라리스|5|미상|미상|기동 타격대|네온 하늘을 가르는 고속 전투원.',
-'O|네코네|5|미상|미상|정찰병|네온 이카루스의 민첩한 척후 요원.',
-'P|메이커|6|미상|미상|무기 제작자|어느 세력에도 속하지 않은 엔지니어.',
-'Q|모놀|6|미상|미상|정보상|뒷세계의 모든 비밀을 거래하는 중개자.',
-'R|크루소|6|미상|미상|방랑자|이클립스 구역을 홀로 떠도는 생존자.'
+'a|이로하|1|미상|미상|선봉 요원|제로 라인 소속 핵심 요원.',
+'b|화이트|1|미상|미상|전술 지원|제로 라인 소속 백색의 요원.',
+'c|Bit-8|1|미상|미상|오퍼레이터|제로 라인 데이터 분석 및 해킹 담당.',
+'d|베스퍼|2|미상|미상|잠입 요원|나우 유 씨미 소속 그림자 정보원.',
+'e|에스트|2|미상|미상|환영술사|나우 유 씨미 소속 위장 전문가.',
+'f|크로|2|미상|미상|암살자|나우 유 씨미 소속 기습 특화 요원.',
+'g|에레보스|3|미상|미상|특수 집행관|판테온 코퍼레이션의 어둠을 담당.',
+'h|야누스|3|미상|미상|총괄 관리자|판테온 코퍼레이션 이면 관리자.',
+'i|니드호그|3|미상|미상|보안 국장|판테온 코퍼레이션 최정예 무력 담당.',
+'j|오시리스|3|미상|미상|수석 연구원|판테온 코퍼레이션 금기 기술 개발자.',
+'k|바쿠스|4|미상|미상|투기장 지배자|지하 투기장 파이트 클럽의 강자.',
+'l|마그니|4|미상|미상|격투가|압도적 완력을 자랑하는 클럽 전사.',
+'m|헬리오스|5|미상|미상|지휘관|네온 이카루스를 이끄는 태양의 리더.',
+'n|솔라리스|5|미상|미상|기동 타격대|네온 하늘을 가르는 고속 전투원.',
+'o|네코네|5|미상|미상|정찰병|네온 이카루스의 민첩한 척후 요원.',
+'p|메이커|6|미상|미상|무기 제작자|어느 세력에도 속하지 않은 엔지니어.',
+'q|모놀|6|미상|미상|정보상|뒷세계의 모든 비밀을 거래하는 중개자.',
+'r|크루소|6|미상|미상|방랑자|이클립스 구역을 홀로 떠도는 생존자.'
 ].map(s=>{let v=s.split('|');return{id:v[0],n:v[1],f:F[v[2]],a:v[3],g:v[4],r:v[5],d:v[6]}});
 
 function snd(t,v=0){
@@ -99,11 +101,18 @@ function ie(e){
   else if(e.dataset.t==1){e.dataset.t=2;e.src=e.src.replace('.jpg','.webp')}
 }
 
-function go(p){document.querySelectorAll('.sec').forEach(e=>e.classList.remove('on'));document.getElementById('p-'+p).classList.add('on');mn.classList.remove('open')}
+function go(p,t){
+  document.querySelectorAll('.sec').forEach(e=>e.classList.remove('on'));
+  document.getElementById('p-'+p).classList.add('on');
+  mn.classList.remove('open');
+  if(t)setTimeout(()=>document.getElementById(t).scrollIntoView(),30);
+  else window.scrollTo(0,0);
+}
+
 function run(){let w="CODE ECLIPSE",i=0;tx.textContent="";ac.classList.remove('on');clearInterval(tm);tm=setInterval(()=>{if(i<w.length){tx.textContent+=w[i];if(w[i]!==" ")snd(3);i++}else{clearInterval(tm);ac.classList.add('on')}},150)}
 function rc(f){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('act',b.textContent===f));cl.innerHTML=C.filter(x=>f==='전체'||x.f===f).map(x=>`<div class="card" onclick="snd(1);om('${x.id}')"><h3>${x.n}</h3><img src="${x.id}1.png" onerror="ie(this)"></div>`).join('')}
 function om(id){let x=C.find(v=>v.id===id);mnm.textContent=x.n;mfc.textContent=x.f;mag.textContent=x.a;mgn.textContent=x.g;mrl.textContent=x.r;mds.textContent=x.d;mbt.innerHTML=E.map((e,i)=>`<button class="ebtn${i?'':' act'}" onclick="snd(1);se('${id}',${i},this)">${e}</button>`).join('');se(id,0);md.classList.add('on')}
-function se(id,i,b){if(b){document.querySelectorAll('.ebtn').forEach(x=>x.classList.remove('act'));b.classList.add('act')}let n=id==='G'?(i===7?2:i===8?3:1):i+1;mim.dataset.t='';mim.onerror=()=>ie(mim);mim.src=`${id}${n}.png`}
+function se(id,i,b){if(b){document.querySelectorAll('.ebtn').forEach(x=>x.classList.remove('act'));b.classList.add('act')}let n=id==='g'?(i===7?2:i===8?3:1):i+1;mim.dataset.t='';mim.onerror=()=>ie(mim);mim.src=`${id}${n}.png`}
 function st(){snd(1);sb.style.display='none';pb.style.display='flex';let p=0,iv=setInterval(()=>{p+=5;lf.style.width=p+'%';lt.textContent=`DOWNLOADING... ${p}%`;if(p%10===0)snd(2,p);if(p>=100){clearInterval(iv);setTimeout(()=>{ld.classList.add('hide');app.classList.add('on');setTimeout(()=>{sh.classList.add('boot');setTimeout(run,450)},700)},250)}},65)}
 window.onload=()=>{for(let i=1;i<=9;i++)wl.innerHTML+=`<img src="${i}.png" onerror="ie(this)">`;ft.innerHTML=F.map(f=>`<button class="tab" onclick="snd(1);rc('${f}')">${f}</button>`).join('');fl.innerHTML=F.slice(1).map((f,i)=>`<div class="card" style="cursor:default"><span>SECTOR 0${i+1}</span><h3>${f}</h3><p>${f} 세력 데이터.</p></div>`).join('');rc('전체')};
 </script></body></html>
