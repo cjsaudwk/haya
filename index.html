@@ -50,3 +50,144 @@ main{flex:1;display:flex;justify-content:center;align-items:center;padding:1.2re
 .m-btns{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .ebtn{background:rgba(255,0,127,.1);color:#e0f7fa;border:1px solid rgba(255,0,127,.5);padding:6px 4px;font-size:.78rem}.ebtn.act{background:#ff007f;color:#fff}
 </style></head>
+<body>
+<div id="ld"><button id="sb" class="b1" onclick="st()">[ SYSTEM ACCESS ]</button>
+<div id="pb" style="display:none;flex-direction:column;align-items:center"><div id="lt" style="color:#00f3ff;letter-spacing:2px">DOWNLOADING... 0%</div><div class="bar"><div class="fill" id="lf"></div></div></div></div>
+<div id="app"><header><div class="logo" onclick="snd(1);go('home')"><img src="code.png"><span>CODE</span></div><button class="menu" onclick="snd(1);mn.classList.toggle('open')">메뉴 ☰</button></header>
+<nav id="mn"><a onclick="snd(1);go('home')">메인 화면</a><a onclick="snd(1);go('all','b-ecl')">코드:이클립스</a><a onclick="snd(1);go('all','b-wld')">세계관</a><a onclick="snd(1);go('all','b-fac')">세력</a><a onclick="snd(1);go('all','b-chr')">캐릭터 보기</a><a onclick="snd(1);go('all','b-web')">프롤로그 웹툰</a></nav>
+<main>
+<section id="p-home" class="sec on"><div class="sheet" id="sh"><div class="title"><span id="tx"></span><span class="cur"></span></div><div id="ac" class="acts"><button class="b1" onclick="snd(1);go('all','b-web')">프롤로그 웹툰 보기</button><button class="b2" onclick="snd(1);go('all','b-wld')">세계관 보기</button></div></div></section>
+<section id="p-all" class="sec">
+  <div id="b-ecl" class="box"><div class="top"><h2 style="color:#00f3ff">// 코드:이클립스</h2><button class="b1" onclick="snd(1);go('home')">◀ 메인</button></div><div class="grid"><div class="card wcard"><h3>CODE ECLIPSE</h3><p>시스템의 균열 속에서 발견되어 해독되는 금기된 프로토콜. 무너진 2088년의 질서 속에서 모든 세력이 쫓는 핵심 열쇠.</p></div></div></div>
+  <div id="b-wld" class="box"><div class="top"><h2 style="color:#00f3ff">// 세계관</h2></div>
+    <div class="wgrid">
+      <div class="card wcard"><h3>01. 2088년: 무법의 시대</h3><p>현재 배경은 2088년. 2086년을 기점으로 정부와 공권력이 완전히 붕괴하여 미치지 않고서야 살아남을 수 없는 무법지대가 되었다. 그 혼란 속에서 무기 사업 거대 기업 <b>판테온 코퍼레이션</b>이 신약 <b>'이클립스'</b>를 발표했다. 상처를 순식간에 치료하고 첫 사용 시 초능력을 무작위로 개방해 주지만, 그 이면엔 치명적인 약점이 숨겨져 있다...</p></div>
+      <div class="card wcard"><h3>02. 기화 (통화 시스템)</h3><p>이 세계에서 통용되는 만국 공통 화폐. 물리적 지폐가 아닌 홀로그램 형태로 존재하며, 대부분 사용자의 손 쪽 내장 데이터 칩에 직접 저장된다. 화폐 가치는 <b>1천 기화 = 치킨 한 마리 값</b> 수준이다.</p></div>
+      <div class="card wcard"><h3>03. 사이버 사이코</h3><p>약물을 과다 복용하거나 복용 후 정신이 심각하게 붕괴될 시 발병하며, 치료는 불가능하다. 인간성 상실, 환각, 극단적 폭력성 등 심각한 신경 붕괴 증상이 나타난다.<br>진행 단계: <b>전구기(전조 증상) → 발병기(급성기) → 회복기</b> 순으로 나뉘며, 같은 단계라도 개인의 정신력에 따라 큰 차이를 보인다.</p></div>
+    </div>
+    <div class="ecl-free">
+      <h3>◈ 이클립스 (ECLIPSE)</h3>
+      <p>판테온 코퍼레이션이 발표한 특수 약물. 투여 즉시 상처를 회복시키고 무작위 초능력을 발현시킨다(현재까지 개방 가능한 초능력은 최대 1개). 약 <b>1만 기화</b>라는 비교적 저렴한 가격과 자신을 지켜야 한다는 생존 본능이 맞물려 전 세계 인구의 70%가 투여했다. 하지만 멘탈 붕괴나 과다 복용 시 정신이 완전히 망가진 <b>사이버 사이코</b>로 전락하는 치명적 리스크를 안고 있다.</p>
+    </div>
+    <div class="lock-box" onclick="snd(1);openHk()">
+      <div style="font-size:1.8rem;margin-bottom:.4rem">🔒</div>
+      <div style="color:#ff007f;font-weight:bold;letter-spacing:1px">[ CLASSIFIED DATA // 암호화된 기밀 상자 ]</div>
+      <div style="font-size:.8rem;color:#94a3b8;margin-top:.3rem">클릭하여 보안 프로토콜 접근</div>
+    </div>
+  </div>
+  <div id="b-fac" class="box"><div class="top"><h2 style="color:#00f3ff">// 주요 세력</h2></div><div class="grid" id="fl"></div></div>
+  <div id="b-chr" class="box"><div class="top"><h2 style="color:#00f3ff">// 캐릭터 보기</h2></div><div class="tabs" id="ft"></div><div class="grid" id="cl"></div></div>
+  <div id="b-web" class="box"><div class="top"><h2 style="color:#00f3ff">// 프롤로그 웹툰</h2></div><div class="web-list" id="wl"></div></div>
+</section>
+</main></div>
+
+<div id="hk" onclick="if(event.target===this){snd(1);hk.classList.remove('on')}">
+  <div class="hk-modal">
+    <div style="font-size:2.4rem;margin-bottom:.6rem" id="hk-ico">🔒</div>
+    <h3 style="color:#ff003c;letter-spacing:2px;margin-bottom:.8rem" id="hk-tit">ENCRYPTED ARCHIVE</h3>
+    <p style="font-size:.85rem;color:#94a3b8;margin-bottom:1.2rem" id="hk-sub">판테온 코퍼레이션 1급 기밀 데이터입니다. 강제 해킹을 시도하시겠습니까?</p>
+    <button id="hk-btn" class="bred" onclick="runHk()">[ 상자 해킹 ]</button>
+    <div id="hk-prg" style="display:none;flex-direction:column;align-items:center">
+      <div id="hk-txt" style="color:#ff003c;font-weight:bold;letter-spacing:2px">해킹중... 0%</div>
+      <div class="bar rbar"><div class="fill rfill" id="hk-fill"></div></div>
+    </div>
+    <div id="hk-res" style="display:none;text-align:left;border:1px solid #ff003c;background:rgba(255,0,60,.1);padding:1rem;margin-top:1rem;font-size:.86rem;line-height:1.6">
+      <div style="color:#ff003c;font-weight:bold;margin-bottom:.4rem">⚠ DECRYPTED // 기밀 문서 해제 완료</div>
+      <p id="hk-data">[기밀 기록 #088] 이클립스 약물의 진정한 목적은 인류 보호가 아니다. 약물 투여자의 신경망은 판테온 메인 서버와 실시간 동기화되며, 임계치를 넘긴 사이버 사이코는 '코드:이클립스' 프로토콜의 생체 단말기로 강제 전환된다.</p>
+    </div>
+    <div style="margin-top:1.2rem"><button class="b1" onclick="snd(1);hk.classList.remove('on')">닫기</button></div>
+  </div>
+</div>
+
+<div id="md" onclick="if(event.target===this){snd(1);md.classList.remove('on')}"><div class="mbox">
+<div class="top"><h2 id="mnm" style="color:#ff007f"></h2><button class="b1" onclick="snd(1);md.classList.remove('on')">✕ 닫기</button></div>
+<div class="m-top"><img id="mim"><div class="m-stat"><p><span>세력:</span> <i id="mfc"></i></p><p><span>나이:</span> <i id="mag"></i></p><p><span>성별:</span> <i id="mgn"></i></p><p><span>역할:</span> <i id="mrl"></i></p></div></div>
+<div class="m-desc" id="mds"></div><div class="m-btns" id="mbt"></div>
+</div></div>
+
+<script>
+let c,tm,hkDone=0,F=['전체','제로 라인','나우 유 씨미','판테온 코퍼레이션','파이트 클럽','네온 이카루스','무소속'],E=['기본','기쁨','분노','슬픔','놀람','경멸','설렘','전투','부상','키스'];
+const C=[
+'a|이로하|1|미상|미상|선봉 요원|제로 라인 소속 핵심 요원.',
+'b|화이트|1|미상|미상|전술 지원|제로 라인 소속 백색의 요원.',
+'c|Bit-8|1|미상|미상|오퍼레이터|제로 라인 데이터 분석 및 해킹 담당.',
+'d|베스퍼|2|미상|미상|잠입 요원|나우 유 씨미 소속 그림자 정보원.',
+'e|에스트|2|미상|미상|환영술사|나우 유 씨미 소속 위장 전문가.',
+'f|크로|2|미상|미상|암살자|나우 유 씨미 소속 기습 특화 요원.',
+'g|에레보스|3|미상|미상|특수 집행관|판테온 코퍼레이션의 어둠을 담당.',
+'h|야누스|3|미상|미상|총괄 관리자|판테온 코퍼레이션 이면 관리자.',
+'i|니드호그|3|미상|미상|보안 국장|판테온 코퍼레이션 최정예 무력 담당.',
+'j|오시리스|3|미상|미상|수석 연구원|판테온 코퍼레이션 금기 기술 개발자.',
+'k|바쿠스|4|미상|미상|투기장 지배자|지하 투기장 파이트 클럽의 강자.',
+'l|마그니|4|미상|미상|격투가|압도적 완력을 자랑하는 클럽 전사.',
+'m|헬리오스|5|미상|미상|지휘관|네온 이카루스를 이끄는 태양의 리더.',
+'n|솔라리스|5|미상|미상|기동 타격대|네온 하늘을 가르는 고속 전투원.',
+'o|네코네|5|미상|미상|정찰병|네온 이카루스의 민첩한 척후 요원.',
+'p|메이커|6|미상|미상|무기 제작자|어느 세력에도 속하지 않은 엔지니어.',
+'q|모놀|6|미상|미상|정보상|뒷세계의 모든 비밀을 거래하는 중개자.',
+'r|크루소|6|미상|미상|방랑자|이클립스 구역을 홀로 떠도는 생존자.'
+].map(s=>{let v=s.split('|');return{id:v[0],n:v[1],f:F[v[2]],a:v[3],g:v[4],r:v[5],d:v[6]}});
+
+function snd(t,v=0){
+  try{
+    if(!c)c=new(window.AudioContext||window.webkitAudioContext)();
+    if(c.state==='suspended')c.resume();
+    let o=c.createOscillator(),g=c.createGain(),n=c.currentTime;
+    o.type=t===3?'triangle':t===4?'sawtooth':'sine';
+    o.frequency.setValueAtTime(t===1?520:t===2?220+v*4:t===4?140+v*6:600,n);
+    if(t===1||t===3)o.frequency.exponentialRampToValueAtTime(t===1?880:150,n+(t===1?.04:.02));
+    g.gain.setValueAtTime(t===1?.1:t===2?.07:.08,n);
+    g.gain.exponentialRampToValueAtTime(.001,n+(t===1?.05:t===2?.06:.03));
+    o.connect(g);g.connect(c.destination);o.start();o.stop(n+.07);
+  }catch(e){}
+}
+
+function ie(e){
+  if(!e.dataset.t){e.dataset.t=1;e.src=e.src.replace('.png','.jpg')}
+  else if(e.dataset.t==1){e.dataset.t=2;e.src=e.src.replace('.jpg','.webp')}
+}
+
+function go(p,t){
+  document.querySelectorAll('.sec').forEach(e=>e.classList.remove('on'));
+  document.getElementById('p-'+p).classList.add('on');
+  mn.classList.remove('open');
+  if(t)setTimeout(()=>document.getElementById(t).scrollIntoView(),30);
+  else window.scrollTo(0,0);
+}
+
+function openHk(){
+  hk.classList.add('on');
+  if(hkDone){
+    document.getElementById('hk-ico').textContent='🔓';
+    document.getElementById('hk-btn').style.display='none';
+    document.getElementById('hk-prg').style.display='none';
+    document.getElementById('hk-res').style.display='block';
+  }
+}
+
+function runHk(){
+  snd(4,20);
+  document.getElementById('hk-btn').style.display='none';
+  document.getElementById('hk-sub').textContent='보안 방화벽 돌파 시도 중...';
+  document.getElementById('hk-prg').style.display='flex';
+  let p=0,iv=setInterval(()=>{
+    p+=4;
+    document.getElementById('hk-fill').style.width=p+'%';
+    document.getElementById('hk-txt').textContent=`해킹중... ${p}%`;
+    if(p%8===0)snd(4,p);
+    if(p>=100){
+      clearInterval(iv);hkDone=1;
+      document.getElementById('hk-ico').textContent='🔓';
+      document.getElementById('hk-tit').textContent='ACCESS GRANTED';
+      document.getElementById('hk-sub').style.display='none';
+      document.getElementById('hk-prg').style.display='none';
+      document.getElementById('hk-res').style.display='block';
+    }
+  },60);
+}
+
+function run(){let w="CODE ECLIPSE",i=0;tx.textContent="";ac.classList.remove('on');clearInterval(tm);tm=setInterval(()=>{if(i<w.length){tx.textContent+=w[i];if(w[i]!==" ")snd(3);i++}else{clearInterval(tm);ac.classList.add('on')}},150)}
+function rc(f){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('act',b.textContent===f));cl.innerHTML=C.filter(x=>f==='전체'||x.f===f).map(x=>`<div class="card" onclick="snd(1);om('${x.id}')"><h3>${x.n}</h3><img src="${x.id}1.png" onerror="ie(this)"></div>`).join('')}
+function om(id){let x=C.find(v=>v.id===id);mnm.textContent=x.n;mfc.textContent=x.f;mag.textContent=x.a;mgn.textContent=x.g;mrl.textContent=x.r;mds.textContent=x.d;mbt.innerHTML=E.map((e,i)=>`<button class="ebtn${i?'':' act'}" onclick="snd(1);se('${id}',${i},this)">${e}</button>`).join('');se(id,0);md.classList.add('on')}
+function se(id,i,b){if(b){document.querySelectorAll('.ebtn').forEach(x=>x.classList.remove('act'));b.classList.add('act')}let n=id==='g'?(i===7?2:i===8?3:1):i+1;mim.dataset.t='';mim.onerror=()=>ie(mim);mim.src=`${id}${n}.png`}
+function st(){snd(1);sb.style.display='none';pb.style.display='flex';let p=0,iv=setInterval(()=>{p+=5;lf.style.width=p+'%';lt.textContent=`DOWNLOADING... ${p}%`;if(p%10===0)snd(2,p);if(p>=100){clearInterval(iv);setTimeout(()=>{ld.classList.add('hide');app.classList.add('on');setTimeout(()=>{sh.classList.add('boot');setTimeout(run,450)},700)},250)}},65)}
