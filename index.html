@@ -52,7 +52,11 @@ main{flex:1;display:flex;justify-content:center;align-items:center;padding:1.2re
 .card:hover{box-shadow:0 0 15px rgba(255,0,127,.5);transform:translateY(-2px)}
 .card h3{color:#ff007f;margin-bottom:.6rem;font-size:1rem}
 .card img,.m-top img{width:100%;aspect-ratio:3/4;object-fit:cover;border:1px solid rgba(0,243,255,.3);background:#000}
-.lock-btn{margin-top:1.5rem;padding:1rem;border-top:1px dashed rgba(255,0,127,.5);text-align:center;cursor:pointer}
+.cyber-lock{margin:1.8rem auto .5rem;max-width:340px;padding:1.4rem 1rem;background:radial-gradient(circle,rgba(255,0,127,.15),rgba(13,13,26,.85));border:1.5px solid #ff007f;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);text-align:center;cursor:pointer;transition:.3s;box-shadow:inset 0 0 20px rgba(255,0,127,.2)}
+.cyber-lock:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 0 25px rgba(255,0,127,.5);border-color:#00f3ff}
+.cyber-lock svg{width:54px;height:54px;filter:drop-shadow(0 0 10px #ff007f);transition:.3s}
+.hk-svg{width:68px;height:68px;margin-bottom:.6rem;filter:drop-shadow(0 0 14px #ff003c)}
+.hk-open .shackle{transform:translateY(-6px);stroke:#00f3ff}
 .hk-modal,.mbox{width:min(92vw,520px);background:#09050d;border:2px solid #ff003c;padding:1.8rem 1.4rem;text-align:center;box-shadow:0 0 40px rgba(255,0,60,.45);animation:pop .25s ease-out}
 .mbox{max-width:620px;border-color:#00f3ff;background:#0d0d1a;text-align:left;max-height:92vh;overflow-y:auto}
 @keyframes pop{from{transform:scale(.85)}to{transform:scale(1)}}
@@ -81,6 +85,17 @@ main{flex:1;display:flex;justify-content:center;align-items:center;padding:1.2re
   <div id="b-ecl" class="wrap">
     <div class="top"><h2 style="color:#00f3ff">// 코드:이클립스</h2><button class="b1" onclick="snd(1);go('home')">◀ 메인</button></div>
     <div class="txt-item"><h3>CODE ECLIPSE</h3><p>시스템의 균열 속에서 발견되어 해독되는 금기된 프로토콜. 무너진 2088년의 질서 속에서 모든 세력이 쫓는 핵심 열쇠.</p></div>
+    <div class="txt-item" style="border-color:#00f3ff"><h3 style="color:#00f3ff">◈ 이클립스 (ECLIPSE)</h3><p>판테온 코퍼레이션이 발표한 특수 약물. 투여 즉시 상처를 회복시키고 무작위 초능력을 발현시킨다(현재까지 개방 가능한 초능력은 최대 1개). 약 <b>1만 기화</b>라는 비교적 저렴한 가격과 자신을 지켜야 한다는 생존 본능이 맞물려 전 세계 인구의 70%가 투여했다. 하지만 멘탈 붕괴나 과다 복용 시 정신이 완전히 망가진 <b>사이버 사이코</b>로 전락하는 치명적 리스크를 안고 있다.</p></div>
+    <div class="cyber-lock" onclick="snd(1);openHk()">
+      <svg viewBox="0 0 64 64" fill="none">
+        <path d="M20 28V19C20 12.4 25.4 7 32 7C38.6 7 44 12.4 44 19V28" stroke="#00f3ff" stroke-width="3.5" stroke-linecap="round"/>
+        <polygon points="14,28 50,28 54,34 54,54 48,58 16,58 10,54 10,34" fill="rgba(255,0,127,0.18)" stroke="#ff007f" stroke-width="2.5"/>
+        <circle cx="32" cy="40" r="4" stroke="#00f3ff" stroke-width="2.5"/>
+        <path d="M32 44V50" stroke="#00f3ff" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <div style="color:#ff007f;font-weight:bold;letter-spacing:1.5px;margin-top:.5rem;font-size:.9rem">LOCKED ARCHIVE // 088</div>
+      <div style="font-size:.75rem;color:#00f3ff;margin-top:.25rem">[ 터치하여 보안 모듈 접근 ]</div>
+    </div>
   </div>
 
   <div id="b-wld" class="wrap">
@@ -88,12 +103,6 @@ main{flex:1;display:flex;justify-content:center;align-items:center;padding:1.2re
     <div class="txt-item"><h3>01. 2088년: 무법의 시대</h3><p>현재 배경은 2088년. 2086년을 기점으로 정부와 공권력이 완전히 붕괴하여 미치지 않고서야 살아남을 수 없는 무법지대가 되었다. 그 혼란 속에서 무기 사업 거대 기업 <b>판테온 코퍼레이션</b>이 신약 <b>'이클립스'</b>를 발표했다. 상처를 순식간에 치료하고 첫 사용 시 초능력을 무작위로 개방해 주지만, 그 이면엔 치명적인 약점이 숨겨져 있다...</p></div>
     <div class="txt-item"><h3>02. 기화 (통화 시스템)</h3><p>이 세계에서 통용되는 만국 공통 화폐. 물리적 지폐가 아닌 홀로그램 형태로 존재하며, 대부분 사용자의 손 쪽 내장 데이터 칩에 직접 저장된다. 화폐 가치는 <b>1천 기화 = 치킨 한 마리 값</b> 수준이다.</p></div>
     <div class="txt-item"><h3>03. 사이버 사이코</h3><p>약물을 과다 복용하거나 복용 후 정신이 심각하게 붕괴될 시 발병하며, 치료는 불가능하다. 인간성 상실, 환각, 극단적 폭력성 등 심각한 신경 붕괴 증상이 나타난다.<br>진행 단계: <b>전구기(전조 증상) → 발병기(급성기) → 회복기</b> 순으로 나뉘며, 같은 단계라도 개인의 정신력에 따라 큰 차이를 보인다.</p></div>
-    <div class="txt-item" style="border-color:#00f3ff"><h3 style="color:#00f3ff">◈ 이클립스 (ECLIPSE)</h3><p>판테온 코퍼레이션이 발표한 특수 약물. 투여 즉시 상처를 회복시키고 무작위 초능력을 발현시킨다(현재까지 개방 가능한 초능력은 최대 1개). 약 <b>1만 기화</b>라는 비교적 저렴한 가격과 자신을 지켜야 한다는 생존 본능이 맞물려 전 세계 인구의 70%가 투여했다. 하지만 멘탈 붕괴나 과다 복용 시 정신이 완전히 망가진 <b>사이버 사이코</b>로 전락하는 치명적 리스크를 안고 있다.</p></div>
-    <div class="lock-btn" onclick="snd(1);openHk()">
-      <div style="font-size:2rem;margin-bottom:.3rem">🔒</div>
-      <div style="color:#ff007f;font-weight:bold;letter-spacing:1px">[ CLASSIFIED DATA // 잠긴 기밀 상자 ]</div>
-      <div style="font-size:.8rem;color:#94a3b8;margin-top:.2rem">클릭하여 상자 접근</div>
-    </div>
   </div>
 
   <div id="b-fac" class="wrap"><div class="top"><h2 style="color:#00f3ff">// 주요 세력</h2></div><div id="fl"></div></div>
@@ -104,10 +113,15 @@ main{flex:1;display:flex;justify-content:center;align-items:center;padding:1.2re
 </div>
 
 <div id="hk" onclick="if(event.target===this){snd(1);hk.classList.remove('on')}">
-  <div class="hk-modal">
-    <div style="font-size:2.4rem;margin-bottom:.6rem" id="hk-ico">🔒</div>
+  <div class="hk-modal" id="hk-box">
+    <svg id="hk-ico" class="hk-svg" viewBox="0 0 64 64" fill="none">
+      <path class="shackle" d="M20 28V19C20 12.4 25.4 7 32 7C38.6 7 44 12.4 44 19V28" stroke="#ff003c" stroke-width="3.5" stroke-linecap="round" style="transition:.4s"/>
+      <polygon points="14,28 50,28 54,34 54,54 48,58 16,58 10,54 10,34" fill="rgba(255,0,60,0.2)" stroke="#ff003c" stroke-width="2.5"/>
+      <circle cx="32" cy="40" r="4" stroke="#fff" stroke-width="2.5"/>
+      <path d="M32 44V50" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
     <h3 style="color:#ff003c;letter-spacing:2px;margin-bottom:.8rem" id="hk-tit">ENCRYPTED ARCHIVE</h3>
-    <p style="font-size:.85rem;color:#94a3b8;margin-bottom:1.2rem" id="hk-sub">판테온 코퍼레이션 1급 기밀 데이터입니다. 강제 해킹을 시도하시겠습니까?</p>
+    <p style="font-size:.85rem;color:#94a3b8;margin-bottom:1.2rem" id="hk-sub">1급 기밀 데이터입니다. 강제 해킹을 시도하시겠습니까?</p>
     <button id="hk-btn" class="bred" onclick="runHk()">[ 상자 해킹 ]</button>
     <div id="hk-prg" style="display:none;flex-direction:column;align-items:center">
       <div id="hk-txt" style="color:#ff003c;font-weight:bold;letter-spacing:2px">해킹중... 0%</div>
@@ -115,7 +129,7 @@ main{flex:1;display:flex;justify-content:center;align-items:center;padding:1.2re
     </div>
     <div id="hk-res" style="display:none;text-align:left;border-left:2px solid #ff003c;padding-left:.8rem;margin-top:1rem;font-size:.86rem;line-height:1.6">
       <div style="color:#ff003c;font-weight:bold;margin-bottom:.4rem">⚠ DECRYPTED // 기밀 문서 해제 완료</div>
-      <p id="hk-data">[기밀 기록 #088] 이클립스 약물의 진정한 목적은 인류 보호가 아니다. 약물 투여자의 신경망은 판테온 메인 서버와 실시간 동기화되며, 임계치를 넘긴 사이버 사이코는 '코드:이클립스' 프로토콜의 생체 단말기로 강제 전환된다.</p>
+      <p id="hk-data">[기밀 기록 #088] 사실 이클립스는 판테온 코퍼레이션에서 만든 것이 아니다. 사이비 종교 <b>'네온 이카루스'</b>에 숨어 있는 <b>네코네 박사</b>가 개발한 약물이다. 현재 불법으로 거래되고 있으며, 이를 통해 <b>판테온은 막대한 돈을</b>, <b>네온 이카루스는 신도와 종교의 세력</b>을 키우고 있다.</p>
     </div>
     <div style="margin-top:1.2rem"><button class="b1" onclick="snd(1);hk.classList.remove('on')">닫기</button></div>
   </div>
@@ -128,6 +142,14 @@ main{flex:1;display:flex;justify-content:center;align-items:center;padding:1.2re
 </div></div>
 <script>
 let c,tm,hkDone=0,F=['전체','제로 라인','나우 유 씨미','판테온 코퍼레이션','파이트 클럽','네온 이카루스','무소속'],E=['기본','기쁨','분노','슬픔','놀람','경멸','설렘','전투','부상','키스'];
+const fDesc = [
+  '사장 이로하가 직접 운영하는 정예 용병 집단. 이클립스의 부작용과 위험성을 믿지 않는 이로하의 철칙 아래, 약물을 단 한 번도 맞지 않은 순수 비투여자 용병만을 선발해 전장에 투입한다.',
+  '2088년 무법지대의 로빈 후드라 불리는 의적 집단. 부패하고 사악한 세력의 금고를 털어 굶주리고 가난한 사람들에게 기화를 나눠주며, 이로 인해 판테온 코퍼레이션과 네온 이카루스 양측에 거액의 현상금이 걸려 있다.',
+  '공권력이 완전히 무너진 혼란 속에서도 압도적인 무기 사업으로 수많은 수익을 창출한 거대 군수 기업. 2086년 기적의 약물 이클립스를 세상에 발표하면서 명실상부한 세계 일류 기업의 자리에 올랐다.',
+  '사장 바쿠스가 은밀하게 운영하는 지하 비밀 격투 대회. 각종 이능력자와 전사들의 사투를 보기 위해 수많은 부자들이 모여들지만, 평균적인 서민들은 입장료조차 낼 돈이 없어 구경조차 하지 못한다. 자진해서 링에 오른 선수들 외에도 강제로 끌려온 선수들이 많다.',
+  '교주 헬리오스가 운영하는 불법 사이비 종교 집단. 종교의 세력은 날이 갈수록 거대해지고 있지만, 이미 공권력이 붕괴해 이들을 잡을 수 있는 존재가 없어 누구도 건드리지 못하고 있다. 교단 지하에는 비밀 연구소가 숨겨져 있다는 불길한 소문이 돌고 있다...',
+  '거대 기업도, 광신도 집단도, 그 어떠한 조직에도 속하지 않은 아무 소속도 아닌 존재들. 각자의 방식대로 무법지대를 살아가는 독자적인 개인들이다.'
+];
 const C=[
 'a|이로하|1|미상|미상|선봉 요원|제로 라인 소속 핵심 요원.',
 'b|화이트|1|미상|미상|전술 지원|제로 라인 소속 백색의 요원.',
@@ -179,7 +201,7 @@ function go(p,t){
 function openHk(){
   hk.classList.add('on');
   if(hkDone){
-    document.getElementById('hk-ico').textContent='🔓';
+    document.getElementById('hk-box').classList.add('hk-open');
     document.getElementById('hk-btn').style.display='none';
     document.getElementById('hk-prg').style.display='none';
     document.getElementById('hk-res').style.display='block';
@@ -198,8 +220,9 @@ function runHk(){
     if(p%8===0)snd(4,p);
     if(p>=100){
       clearInterval(iv);hkDone=1;
-      document.getElementById('hk-ico').textContent='🔓';
+      document.getElementById('hk-box').classList.add('hk-open');
       document.getElementById('hk-tit').textContent='ACCESS GRANTED';
+      document.getElementById('hk-tit').style.color='#00f3ff';
       document.getElementById('hk-sub').style.display='none';
       document.getElementById('hk-prg').style.display='none';
       document.getElementById('hk-res').style.display='block';
@@ -212,7 +235,7 @@ function rc(f){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('
 function om(id){let x=C.find(v=>v.id===id);mnm.textContent=x.n;mfc.textContent=x.f;mag.textContent=x.a;mgn.textContent=x.g;mrl.textContent=x.r;mds.textContent=x.d;mbt.innerHTML=E.map((e,i)=>`<button class="ebtn${i?'':' act'}" onclick="snd(1);se('${id}',${i},this)">${e}</button>`).join('');se(id,0);md.classList.add('on')}
 function se(id,i,b){if(b){document.querySelectorAll('.ebtn').forEach(x=>x.classList.remove('act'));b.classList.add('act')}let n=id==='g'?(i===7?2:i===8?3:1):i+1;mim.dataset.t='';mim.onerror=()=>ie(mim);mim.src=`${id}${n}.png`}
 function st(){snd(1);sb.style.display='none';pb.style.display='flex';let p=0,iv=setInterval(()=>{p+=5;lf.style.width=p+'%';lt.textContent=`DOWNLOADING... ${p}%`;if(p%10===0)snd(2,p);if(p>=100){clearInterval(iv);setTimeout(()=>{ld.classList.add('hide');app.classList.add('on');setTimeout(()=>{sh.classList.add('boot');setTimeout(run,450)},700)},250)}},65)}
-window.onload=()=>{for(let i=1;i<=9;i++)wl.innerHTML+=`<img src="${i}.png" onerror="ie(this)">`;ft.innerHTML=F.map(f=>`<button class="tab" onclick="snd(1);rc('${f}')">${f}</button>`).join('');fl.innerHTML=F.slice(1).map((f,i)=>`<div class="txt-item"><span>SECTOR 0${i+1}</span><h3>${f}</h3><p>${f} 세력 데이터.</p></div>`).join('');rc('전체')};
+window.onload=()=>{for(let i=1;i<=9;i++)wl.innerHTML+=`<img src="${i}.png" onerror="ie(this)">`;ft.innerHTML=F.map(f=>`<button class="tab" onclick="snd(1);rc('${f}')">${f}</button>`).join('');fl.innerHTML=F.slice(1).map((f,i)=>`<div class="txt-item"><span>SECTOR 0${i+1}</span><h3>${f}</h3><p>${fDesc[i]}</p></div>`).join('');rc('전체')};
 </script>
 </body>
 </html>
