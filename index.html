@@ -16,9 +16,7 @@ header{display:flex;justify-content:space-between;align-items:center;padding:12p
 .logo{display:flex;align-items:center;gap:8px;cursor:pointer;color:#00f3ff;font-size:1.2rem;font-weight:bold}
 .logo img{height:32px;filter:drop-shadow(0 0 6px #00f3ff)}
 button{font-family:inherit;font-weight:bold;padding:8px 14px;cursor:pointer;transition:.2s;font-size:.88rem}
-.side{background:rgba(0,243,255,.15);color:#00f3ff;border:1px solid #00f3ff;box-shadow:0 0 10px rgba(0,243,255,.4)}
-.side.off{background:rgba(50,50,60,.2);color:#64748b;border-color:#475569;box-shadow:none}
-.menu{background:rgba(255,0,127,.15);color:#ff007f;border:1px solid #ff007f;margin-left:6px}
+.menu{background:rgba(255,0,127,.15);color:#ff007f;border:1px solid #ff007f}
 nav{position:fixed;top:60px;right:20px;background:#0d0d1a;border:1px solid #ff007f;display:none;flex-direction:column;min-width:180px;z-index:99}
 nav.open{display:flex}
 nav a{padding:13px 18px;border-bottom:1px solid rgba(255,0,127,.2);cursor:pointer}
@@ -48,11 +46,17 @@ main{flex:1;display:flex;justify-content:center;align-items:center;padding:1rem}
 </style>
 </head>
 <body>
-<div id="ld"><div id="ltxt" style="color:#00f3ff;letter-spacing:2px">DOWNLOADING... 0%</div><div class="bar"><div class="fill" id="lfill"></div></div></div>
+<div id="ld">
+  <button id="sbtn" class="b1" onclick="start()">[ SYSTEM ACCESS ]</button>
+  <div id="pbox" style="display:none;flex-direction:column;align-items:center">
+    <div id="ltxt" style="color:#00f3ff;letter-spacing:2px">DOWNLOADING... 0%</div>
+    <div class="bar"><div class="fill" id="lfill"></div></div>
+  </div>
+</div>
 <div id="app">
   <header>
     <div class="logo" onclick="mBtn();go('home')"><img src="code.png" alt="CODE"><span>CODE</span></div>
-    <div><button id="sb" class="side" onclick="mBtn();togS()">SIDE: ON</button><button class="menu" onclick="mBtn();togM()">메뉴 ☰</button></div>
+    <button class="menu" onclick="mBtn();togM()">메뉴 ☰</button>
   </header>
   <nav id="mn">
     <a onclick="mBtn();go('home');togM()">메인 화면</a>
@@ -75,13 +79,13 @@ main{flex:1;display:flex;justify-content:center;align-items:center;padding:1rem}
   </main>
 </div>
 <script>
-let c=null,sOn=1,tm=null;
+let c=null,tm=null;
 const facs=['전체','제로 라인','나우 유 씨미','판테온 코퍼레이션','파이트 클럽','네온 이카루스','무소속'];
 const chars=[
   {n:'코드명 ALPHA',f:'제로 라인',d:'제로 라인 소속 선봉 요원.'},
   {n:'환영술사',f:'나우 유 씨미',d:'데이터 위장과 은신에 특화된 정보원.'},
   {n:'디렉터 K',f:'판테온 코퍼레이션',d:'거대 기업 판테온의 핵심 관리자.'},
-  {n:'브레이커',f:'파이트 클',d:'지하 투기장과 실전을 지배하는 전투원.'},
+  {n:'브레이커',f:'파이트 클럽',d:'지하 투기장과 실전을 지배하는 전투원.'},
   {n:'윙스',f:'네온 이카루스',d:'네온 하늘을 누비는 고속 기동 요원.'},
   {n:'방랑자',f:'무소속',d:'어느 세력에도 속하지 않은 독자 행동가.'}
 ];
@@ -89,18 +93,21 @@ function ac(){if(!c)c=new(window.AudioContext||window.webkitAudioContext)();if(c
 function mBtn(){try{let x=ac(),o=x.createOscillator(),g=x.createGain();o.type='square';o.frequency.setValueAtTime(340,x.currentTime);o.frequency.setValueAtTime(680,x.currentTime+.025);g.gain.setValueAtTime(.14,x.currentTime);g.gain.exponentialRampToValueAtTime(.001,x.currentTime+.065);o.connect(g);g.connect(x.destination);o.start();o.stop(x.currentTime+.07)}catch(e){}}
 function mDat(i){try{let x=ac(),o=x.createOscillator(),g=x.createGain();o.type='sawtooth';let f=520+(i%4)*150;o.frequency.setValueAtTime(f,x.currentTime);o.frequency.exponentialRampToValueAtTime(f*1.7,x.currentTime+.045);g.gain.setValueAtTime(.12,x.currentTime);g.gain.exponentialRampToValueAtTime(.001,x.currentTime+.05);o.connect(g);g.connect(x.destination);o.start();o.stop(x.currentTime+.055)}catch(e){}}
 function go(p){document.querySelectorAll('.sec').forEach(e=>e.classList.remove('on'));document.getElementById('p-'+p).classList.add('on');document.getElementById('mn').classList.remove('open')}
-function togS(){let b=document.getElementById('sb');sOn=!sOn;b.textContent=sOn?'SIDE: ON':'SIDE: OFF';b.classList.toggle('off',!sOn)}
 function togM(){document.getElementById('mn').classList.toggle('open')}
-function run(){let t=document.getElementById('tx'),a=document.getElementById('ac'),w="CODE ECLIPSE",i=0;t.textContent="";a.classList.remove('on');clearInterval(tm);ac();tm=setInterval(()=>{if(i<w.length){t.textContent+=w[i];if(w[i]!==" ")mDat(i);i++}else{clearInterval(tm);a.classList.add('on')}},170)}
+function run(){let t=document.getElementById('tx'),a=document.getElementById('ac'),w="CODE ECLIPSE",i=0;t.textContent="";a.classList.remove('on');clearInterval(tm);tm=setInterval(()=>{if(i<w.length){t.textContent+=w[i];if(w[i]!==" ")mDat(i);i++}else{clearInterval(tm);a.classList.add('on')}},170)}
 function renderC(f){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('act',b.textContent===f));document.getElementById('clist').innerHTML=chars.filter(x=>f==='전체'||x.f===f).map(x=>`<div class="card"><span>[${x.f}]</span><h3>${x.n}</h3><p>${x.d}</p></div>`).join('')}
+function start(){
+  ac();mBtn();
+  document.getElementById('sbtn').style.display='none';
+  document.getElementById('pbox').style.display='flex';
+  let p=0,iv=setInterval(()=>{p+=5;document.getElementById('lfill').style.width=p+'%';document.getElementById('ltxt').textContent=`DOWNLOADING... ${p}%`;if(p%10===0)mDat(p);if(p>=100){clearInterval(iv);setTimeout(()=>{document.getElementById('ld').classList.add('hide');document.getElementById('app').classList.add('on');setTimeout(()=>{document.getElementById('sh').classList.add('boot');setTimeout(run,450)},700)},250)}},65);
+}
 window.onload=()=>{
   for(let i=1;i<=9;i++)document.getElementById('wlist').innerHTML+=`<img src="${i}.png" alt="${i}">`;
   document.getElementById('ftabs').innerHTML=facs.map(f=>`<button class="tab" onclick="mBtn();renderC('${f}')">${f}</button>`).join('');
   document.getElementById('flist').innerHTML=facs.slice(1).map((f,i)=>`<div class="card"><span>SECTOR 0${i+1}</span><h3>${f}</h3><p>${f} 세력 데이터.</p></div>`).join('');
   renderC('전체');
-  let p=0,iv=setInterval(()=>{p+=5;document.getElementById('lfill').style.width=p+'%';document.getElementById('ltxt').textContent=`DOWNLOADING... ${p}%`;if(p%10===0)mDat(p);if(p>=100){clearInterval(iv);setTimeout(()=>{document.getElementById('ld').classList.add('hide');document.getElementById('app').classList.add('on');setTimeout(()=>{document.getElementById('sh').classList.add('boot');setTimeout(run,450)},700)},250)}},65);
 };
-['pointerdown','keydown','touchstart'].forEach(e=>document.addEventListener(e,()=>ac(),{once:1}));
 </script>
 </body>
 </html>
