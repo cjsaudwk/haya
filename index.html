@@ -1,48 +1,61 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>CODE ECLIPSE</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:monospace;background:#000;color:#e0f7fa;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
-#ld{position:fixed;inset:0;background:#000;z-index:999;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:opacity 1s}
-#ld.hide{opacity:0;pointer-events:none}
-.bar{width:min(75vw,320px);height:4px;background:rgba(0,243,255,.15);border:1px solid #00f3ff;margin-top:10px}
-.fill{width:0%;height:100%;background:#00f3ff;box-shadow:0 0 12px #00f3ff}
-#app{flex:1;display:flex;flex-direction:column;background:#090910 radial-gradient(circle at 50% 45%,rgba(0,243,255,.15),transparent 60%);opacity:0;transition:opacity 1.2s}
-#app.on{opacity:1}
-header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:rgba(13,13,26,.92);border-bottom:2px solid #00f3ff;position:sticky;top:0;z-index:100}
-.logo{display:flex;align-items:center;gap:8px;cursor:pointer;color:#00f3ff;font-size:1.2rem;font-weight:bold}
-.logo img{height:32px;filter:drop-shadow(0 0 6px #00f3ff)}
-button{font-family:inherit;font-weight:bold;padding:8px 14px;cursor:pointer;transition:.2s;font-size:.88rem}
-.menu{background:rgba(255,0,127,.15);color:#ff007f;border:1px solid #ff007f}
-nav{position:fixed;top:60px;right:20px;background:#0d0d1a;border:1px solid #ff007f;display:none;flex-direction:column;min-width:180px;z-index:99}
-nav.open{display:flex}
-nav a{padding:13px 18px;border-bottom:1px solid rgba(255,0,127,.2);cursor:pointer}
-main{flex:1;display:flex;justify-content:center;align-items:center;padding:1rem}
-.sec{display:none;width:100%;justify-content:center;align-items:center;flex-direction:column}
-.sec.on{display:flex}
-.sheet{width:min(94vw,720px);padding:3rem 1.2rem;background:linear-gradient(135deg,rgba(0,243,255,.15),rgba(0,168,255,.05));border:1.5px solid #00f3ff;box-shadow:0 0 35px rgba(0,243,255,.35);display:flex;flex-direction:column;align-items:center;text-align:center;opacity:0;transform:scaleY(.05);transition:.7s}
-.sheet.boot{opacity:1;transform:scale(1)}
-.title{font-size:clamp(1.5rem,5vw,3.1rem);font-weight:900;color:#fff;text-shadow:0 0 15px #00f3ff;letter-spacing:.22em;min-height:1.4em;margin-bottom:1.5rem}
-.cur{display:inline-block;width:10px;height:1em;background:#00f3ff;animation:blk .7s infinite}
-@keyframes blk{50%{opacity:0}}
-.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;opacity:0;pointer-events:none;transition:.4s}
-.acts.on{opacity:1;pointer-events:auto}
-.b1{background:rgba(0,243,255,.2);color:#00f3ff;border:1.5px solid #00f3ff}
-.b2{background:rgba(255,0,127,.2);color:#ff007f;border:1.5px solid #ff007f}
-.box{width:min(95vw,920px);background:rgba(13,13,26,.92);border:1.5px solid #00f3ff;padding:1.5rem}
-.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(0,243,255,.3);padding-bottom:.8rem;margin-bottom:1.2rem}
-.web-list{display:flex;flex-direction:column;align-items:center;max-height:72vh;overflow-y:auto}
-.web-list img{width:100%;max-width:640px}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.2rem}
-.tab{background:rgba(0,243,255,.08);color:#94a3b8;border:1px solid rgba(0,243,255,.4);padding:7px 12px;font-size:.82rem}
-.tab.act{background:#00f3ff;color:#090910}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem}
-.card{background:rgba(0,243,255,.05);border:1px solid #ff007f;padding:1.1rem}
-.card h3{color:#ff007f;margin:.3rem 0}
-.card span{font-size:.75rem;color:#00f3ff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:monospace;background:#000;color:#e0f7fa;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+  #ld{position:fixed;inset:0;background:#000;z-index:999;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:opacity 1s}
+  #ld.hide{opacity:0;pointer-events:none}
+  .bar{width:min(75vw,320px);height:4px;background:rgba(0,243,255,.15);border:1px solid #00f3ff;margin-top:10px}
+  .fill{width:0%;height:100%;background:#00f3ff;box-shadow:0 0 12px #00f3ff}
+  #app{flex:1;display:flex;flex-direction:column;background:#090910 radial-gradient(circle at 50% 45%,rgba(0,243,255,.15),transparent 60%);opacity:0;transition:opacity 1.2s}
+  #app.on{opacity:1}
+  header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:rgba(13,13,26,.92);border-bottom:2px solid #00f3ff;position:sticky;top:0;z-index:100}
+  .logo{display:flex;align-items:center;gap:8px;cursor:pointer;color:#00f3ff;font-size:1.2rem;font-weight:bold}
+  .logo img{height:32px;filter:drop-shadow(0 0 6px #00f3ff)}
+  button{font-family:inherit;font-weight:bold;padding:8px 14px;cursor:pointer;transition:.2s;font-size:.88rem}
+  .menu{background:rgba(255,0,127,.15);color:#ff007f;border:1px solid #ff007f}
+  nav{position:fixed;top:60px;right:20px;background:#0d0d1a;border:1px solid #ff007f;display:none;flex-direction:column;min-width:180px;z-index:99}
+  nav.open{display:flex}
+  nav a{padding:13px 18px;border-bottom:1px solid rgba(255,0,127,.2);cursor:pointer}
+  main{flex:1;display:flex;justify-content:center;align-items:center;padding:1rem}
+  .sec{display:none;width:100%;justify-content:center;align-items:center;flex-direction:column}
+  .sec.on{display:flex}
+  .sheet{width:min(94vw,720px);padding:3rem 1.2rem;background:linear-gradient(135deg,rgba(0,243,255,.15),rgba(0,168,255,.05));border:1.5px solid #00f3ff;box-shadow:0 0 35px rgba(0,243,255,.35);display:flex;flex-direction:column;align-items:center;text-align:center;opacity:0;transform:scaleY(.05);transition:.7s}
+  .sheet.boot{opacity:1;transform:scale(1)}
+  .title{font-size:clamp(1.5rem,5vw,3.1rem);font-weight:900;color:#fff;text-shadow:0 0 15px #00f3ff;letter-spacing:.22em;min-height:1.4em;margin-bottom:1.5rem}
+  .cur{display:inline-block;width:10px;height:1em;background:#00f3ff;animation:blk .7s infinite}
+  @keyframes blk{50%{opacity:0}}
+  .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;opacity:0;pointer-events:none;transition:.4s}
+  .acts.on{opacity:1;pointer-events:auto}
+  .b1{background:rgba(0,243,255,.2);color:#00f3ff;border:1.5px solid #00f3ff}
+  .b2{background:rgba(255,0,127,.2);color:#ff007f;border:1.5px solid #ff007f}
+  .box{width:min(95vw,920px);background:rgba(13,13,26,.92);border:1.5px solid #00f3ff;padding:1.5rem}
+  .top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(0,243,255,.3);padding-bottom:.8rem;margin-bottom:1.2rem}
+  .web-list{display:flex;flex-direction:column;align-items:center;max-height:72vh;overflow-y:auto}
+  .web-list img{width:100%;max-width:640px}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.2rem}
+  .tab{background:rgba(0,243,255,.08);color:#94a3b8;border:1px solid rgba(0,243,255,.4);padding:7px 12px;font-size:.82rem}
+  .tab.act{background:#00f3ff;color:#090910}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem}
+  .card{background:rgba(0,243,255,.05);border:1px solid #ff007f;padding:.8rem;text-align:center;cursor:pointer;transition:.2s}
+  .card:hover{box-shadow:0 0 15px rgba(255,0,127,.5);transform:translateY(-2px)}
+  .card h3{color:#ff007f;margin-bottom:.6rem;font-size:1rem}
+  .card img{width:100%;aspect-ratio:3/4;object-fit:cover;border:1px solid rgba(0,243,255,.3);background:#000}
+  #md{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:200;display:none;justify-content:center;align-items:center;padding:1rem}
+  #md.on{display:flex}
+  .mbox{width:min(94vw,640px);background:#0d0d1a;border:1.5px solid #00f3ff;padding:1.2rem;max-height:92vh;overflow-y:auto}
+  .m-top{display:flex;gap:1.2rem;align-items:center;margin-bottom:1rem}
+  .m-top img{width:160px;aspect-ratio:3/4;object-fit:cover;border:1px solid #ff007f;background:#000}
+  .m-stat p{margin:.4rem 0;font-size:.9rem}
+  .m-stat span{color:#00f3ff;font-weight:bold}
+  .m-desc{border:1px solid rgba(0,243,255,.3);background:rgba(0,243,255,.05);padding:.9rem;font-size:.88rem;line-height:1.5;margin-bottom:1rem}
+  .m-btns{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .ebtn{background:rgba(255,0,127,.1);color:#e0f7fa;border:1px solid rgba(255,0,127,.5);padding:6px 4px;font-size:.78rem}
+  .ebtn.act{background:#ff007f;color:#fff;border-color:#ff007f}
 </style>
 </head>
 <body>
@@ -69,43 +82,105 @@ main{flex:1;display:flex;justify-content:center;align-items:center;padding:1rem}
     <section id="p-home" class="sec on">
       <div class="sheet" id="sh">
         <div class="title"><span id="tx"></span><span class="cur"></span></div>
-        <div id="ac" class="acts"><button class="b1" onclick="mBtn();go('web')">프롤로그 웹툰 보기</button><button class="b2" onclick="mBtn();go('wld')">세계관 보기</button></div>
+        <div id="ac" class="acts">
+          <button class="b1" onclick="mBtn();go('web')">프롤로그 웹툰 보기</button>
+          <button class="b2" onclick="mBtn();go('wld')">세계관 보기</button>
+        </div>
       </div>
     </section>
     <section id="p-web" class="sec"><div class="box"><div class="top"><h2 style="color:#00f3ff">// 프롤로그 웹툰</h2><button class="b1" onclick="mBtn();go('home')">◀ 메인</button></div><div class="web-list" id="wlist"></div></div></section>
-    <section id="p-wld" class="sec"><div class="box"><div class="top"><h2 style="color:#00f3ff">// 코드:이클립스</h2><button class="b1" onclick="mBtn();go('home')">◀ 메인</button></div><div class="grid"><div class="card"><h3>01. 배경 도시</h3><p>네온 에너지와 거대 데이터가 지배하는 미래 도시의 이클립스 구역.</p></div><div class="card"><h3>02. CODE ECLIPSE</h3><p>시스템의 균열 속에서 발견되어 해독되는 금기된 프로토콜.</p></div></div></div></section>
+    <section id="p-wld" class="sec"><div class="box"><div class="top"><h2 style="color:#00f3ff">// 코드:이클립스</h2><button class="b1" onclick="mBtn();go('home')">◀ 메인</button></div><div class="grid"><div class="card" style="cursor:default"><h3>01. 배경 도시</h3><p>네온 에너지와 거대 데이터가 지배하는 미래 도시의 이클립스 구역.</p></div><div class="card" style="cursor:default"><h3>02. CODE ECLIPSE</h3><p>시스템의 균열 속에서 발견되어 해독되는 금기된 프로토콜.</p></div></div></div></section>
     <section id="p-chr" class="sec"><div class="box"><div class="top"><h2 style="color:#00f3ff">// 캐릭터 보기</h2><button class="b1" onclick="mBtn();go('home')">◀ 메인</button></div><div class="tabs" id="ftabs"></div><div class="grid" id="clist"></div></div></section>
     <section id="p-fac" class="sec"><div class="box"><div class="top"><h2 style="color:#00f3ff">// 주요 세력</h2><button class="b1" onclick="mBtn();go('home')">◀ 메인</button></div><div class="grid" id="flist"></div></div></section>
   </main>
 </div>
+
+<div id="md" onclick="if(event.target===this){mBtn();closeM()}">
+  <div class="mbox">
+    <div class="top"><h2 id="m-name" style="color:#ff007f"></h2><button class="b1" onclick="mBtn();closeM()">✕ 닫기</button></div>
+    <div class="m-top">
+      <img id="m-img" src="">
+      <div class="m-stat">
+        <p><span>세력:</span> <i id="m-fac"></i></p>
+        <p><span>나이:</span> <i id="m-age"></i></p>
+        <p><span>성별:</span> <i id="m-gen"></i></p>
+        <p><span>역할:</span> <i id="m-rol"></i></p>
+      </div>
+    </div>
+    <div class="m-desc" id="m-desc"></div>
+    <div class="m-btns" id="m-btns"></div>
+  </div>
+</div>
 <script>
 let c=null,tm=null;
 const facs=['전체','제로 라인','나우 유 씨미','판테온 코퍼레이션','파이트 클럽','네온 이카루스','무소속'];
+const emos=['기본','기쁨','분노','슬픔','놀람','경멸','설렘','전투','부상','키스'];
 const chars=[
-  {n:'코드명 ALPHA',f:'제로 라인',d:'제로 라인 소속 선봉 요원.'},
-  {n:'환영술사',f:'나우 유 씨미',d:'데이터 위장과 은신에 특화된 정보원.'},
-  {n:'디렉터 K',f:'판테온 코퍼레이션',d:'거대 기업 판테온의 핵심 관리자.'},
-  {n:'브레이커',f:'파이트 클럽',d:'지하 투기장과 실전을 지배하는 전투원.'},
-  {n:'윙스',f:'네온 이카루스',d:'네온 하늘을 누비는 고속 기동 요원.'},
-  {n:'방랑자',f:'무소속',d:'어느 세력에도 속하지 않은 독자 행동가.'}
+  {id:'A',n:'이로하',f:'제로 라인',age:'미상',gen:'미상',rol:'선봉 요원',d:'제로 라인 소속 핵심 요원.'},
+  {id:'B',n:'화이트',f:'제로 라인',age:'미상',gen:'미상',rol:'전술 지원',d:'제로 라인 소속 백색의 요원.'},
+  {id:'C',n:'Bit-8',f:'제로 라인',age:'미상',gen:'미상',rol:'오퍼레이터',d:'제로 라인의 데이터 분석 및 해킹 담당.'},
+  {id:'D',n:'베스퍼',f:'나우 유 씨미',age:'미상',gen:'미상',rol:'잠입 요원',d:'나우 유 씨미 소속 그림자 정보원.'},
+  {id:'E',n:'에스트',f:'나우 유 씨미',age:'미상',gen:'미상',rol:'환영술사',d:'나우 유 씨미 소속 위장 전문가.'},
+  {id:'F',n:'크로',f:'나우 유 씨미',age:'미상',gen:'미상',rol:'암살자',d:'나우 유 씨미 소속 기습 특화 요원.'},
+  {id:'G',n:'에레보스',f:'판테온 코퍼레이션',age:'미상',gen:'미상',rol:'특수 집행관',d:'판테온 코퍼레이션의 어둠을 담당하는 집행관.'},
+  {id:'H',n:'야누스',f:'판테온 코퍼레이션',age:'미상',gen:'미상',rol:'총괄 관리자',d:'판테온 코퍼레이션의 이면 관리자.'},
+  {id:'I',n:'니드호그',f:'판테온 코퍼레이션',age:'미상',gen:'미상',rol:'보안 국장',d:'판테온 코퍼레이션의 최정예 무력 담당.'},
+  {id:'J',n:'오시리스',f:'판테온 코퍼레이션',age:'미상',gen:'미상',rol:'수석 연구원',d:'판테온 코퍼레이션의 금기 기술 개발자.'},
+  {id:'K',n:'바쿠스',f:'파이트 클럽',age:'미상',gen:'미상',rol:'투기장 지배자',d:'지하 투기장 파이트 클럽의 강자.'},
+  {id:'L',n:'마그니',f:'파이트 클럽',age:'미상',gen:'미상',rol:'격투가',d:'압도적인 완력을 자랑하는 클럽 전사.'},
+  {id:'M',n:'헬리오스',f:'네온 이카루스',age:'미상',gen:'미상',rol:'지휘관',d:'네온 이카루스를 이끄는 태양의 리더.'},
+  {id:'N',n:'솔라리스',f:'네온 이카루스',age:'미상',gen:'미상',rol:'기동 타격대',d:'네온 하늘을 가르는 고속 전투원.'},
+  {id:'O',n:'네코네',f:'네온 이카루스',age:'미상',gen:'미상',rol:'정찰병',d:'네온 이카루스의 민첩한 척후 요원.'},
+  {id:'P',n:'메이커',f:'무소속',age:'미상',gen:'미상',rol:'무기 제작자',d:'어느 세력에도 속하지 않은 천재 엔지니어.'},
+  {id:'Q',n:'모놀',f:'무소속',age:'미상',gen:'미상',rol:'정보상',d:'뒷세계의 모든 비밀을 거래하는 중개자.'},
+  {id:'R',n:'크루소',f:'무소속',age:'미상',gen:'미상',rol:'방랑자',d:'이클립스 구역을 홀로 떠도는 생존자.'}
 ];
+
 function ac(){if(!c)c=new(window.AudioContext||window.webkitAudioContext)();if(c.state==='suspended')c.resume();return c}
 function mBtn(){try{let x=ac(),o=x.createOscillator(),g=x.createGain();o.type='square';o.frequency.setValueAtTime(340,x.currentTime);o.frequency.setValueAtTime(680,x.currentTime+.025);g.gain.setValueAtTime(.14,x.currentTime);g.gain.exponentialRampToValueAtTime(.001,x.currentTime+.065);o.connect(g);g.connect(x.destination);o.start();o.stop(x.currentTime+.07)}catch(e){}}
 function mDat(i){try{let x=ac(),o=x.createOscillator(),g=x.createGain();o.type='sawtooth';let f=520+(i%4)*150;o.frequency.setValueAtTime(f,x.currentTime);o.frequency.exponentialRampToValueAtTime(f*1.7,x.currentTime+.045);g.gain.setValueAtTime(.12,x.currentTime);g.gain.exponentialRampToValueAtTime(.001,x.currentTime+.05);o.connect(g);g.connect(x.destination);o.start();o.stop(x.currentTime+.055)}catch(e){}}
 function go(p){document.querySelectorAll('.sec').forEach(e=>e.classList.remove('on'));document.getElementById('p-'+p).classList.add('on');document.getElementById('mn').classList.remove('open')}
 function togM(){document.getElementById('mn').classList.toggle('open')}
 function run(){let t=document.getElementById('tx'),a=document.getElementById('ac'),w="CODE ECLIPSE",i=0;t.textContent="";a.classList.remove('on');clearInterval(tm);tm=setInterval(()=>{if(i<w.length){t.textContent+=w[i];if(w[i]!==" ")mDat(i);i++}else{clearInterval(tm);a.classList.add('on')}},170)}
-function renderC(f){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('act',b.textContent===f));document.getElementById('clist').innerHTML=chars.filter(x=>f==='전체'||x.f===f).map(x=>`<div class="card"><span>[${x.f}]</span><h3>${x.n}</h3><p>${x.d}</p></div>`).join('')}
+
+function renderC(f){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('act',b.textContent===f));
+  document.getElementById('clist').innerHTML=chars.filter(x=>f==='전체'||x.f===f).map(x=>`<div class="card" onclick="mBtn();openM('${x.id}')"><h3>${x.n}</h3><img src="${x.id}1.png"></div>`).join('');
+}
+
+function openM(id){
+  let x=chars.find(v=>v.id===id);
+  document.getElementById('m-name').textContent=x.n;
+  document.getElementById('m-fac').textContent=x.f;
+  document.getElementById('m-age').textContent=x.age;
+  document.getElementById('m-gen').textContent=x.gen;
+  document.getElementById('m-rol').textContent=x.rol;
+  document.getElementById('m-desc').textContent=x.d;
+  document.getElementById('m-btns').innerHTML=emos.map((e,i)=>`<button class="ebtn${i===0?' act':''}" onclick="mBtn();setEmo('${id}',${i},this)">${e}</button>`).join('');
+  setEmo(id,0);
+  document.getElementById('md').classList.add('on');
+}
+
+function setEmo(id,idx,btn){
+  if(btn){document.querySelectorAll('.ebtn').forEach(b=>b.classList.remove('act'));btn.classList.add('act')}
+  let n=idx+1;
+  if(id==='G')n=(idx===7)?2:(idx===8)?3:1;
+  document.getElementById('m-img').src=`${id}${n}.png`;
+}
+
+function closeM(){document.getElementById('md').classList.remove('on')}
+
 function start(){
   ac();mBtn();
   document.getElementById('sbtn').style.display='none';
   document.getElementById('pbox').style.display='flex';
   let p=0,iv=setInterval(()=>{p+=5;document.getElementById('lfill').style.width=p+'%';document.getElementById('ltxt').textContent=`DOWNLOADING... ${p}%`;if(p%10===0)mDat(p);if(p>=100){clearInterval(iv);setTimeout(()=>{document.getElementById('ld').classList.add('hide');document.getElementById('app').classList.add('on');setTimeout(()=>{document.getElementById('sh').classList.add('boot');setTimeout(run,450)},700)},250)}},65);
 }
+
 window.onload=()=>{
-  for(let i=1;i<=9;i++)document.getElementById('wlist').innerHTML+=`<img src="${i}.png" alt="${i}">`;
+  for(let i=1;i<=9;i++)document.getElementById('wlist').innerHTML+=`<img src="${i}.png">`;
   document.getElementById('ftabs').innerHTML=facs.map(f=>`<button class="tab" onclick="mBtn();renderC('${f}')">${f}</button>`).join('');
-  document.getElementById('flist').innerHTML=facs.slice(1).map((f,i)=>`<div class="card"><span>SECTOR 0${i+1}</span><h3>${f}</h3><p>${f} 세력 데이터.</p></div>`).join('');
+  document.getElementById('flist').innerHTML=facs.slice(1).map((f,i)=>`<div class="card" style="cursor:default"><span>SECTOR 0${i+1}</span><h3>${f}</h3><p>${f} 세력 데이터.</p></div>`).join('');
   renderC('전체');
 };
 </script>
