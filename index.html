@@ -1,33 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CODE ECLIPSE</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+body{font-family:monospace;background:#000;color:#e0f7fa;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+#ld,#md,#hk{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:999;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:opacity 1s}
+#ld.hide{opacity:0;pointer-events:none}
+#md,#hk{display:none;z-index:200;padding:1rem}
+#md.on,#hk.on{display:flex}
+.bar{width:min(75vw,320px);height:4px;background:rgba(0,243,255,.15);border:1px solid #00f3ff;margin-top:10px}
+.fill{width:0%;height:100%;background:#00f3ff;box-shadow:0 0 12px #00f3ff}
+.rbar{height:6px;border-color:#ff003c;background:rgba(255,0,60,.15)}
+.rfill{background:#ff003c;box-shadow:0 0 15px #ff003c}
+#app{flex:1;display:flex;flex-direction:column;background:#090910 radial-gradient(circle at 50% 45%,rgba(0,243,255,.15),transparent 60%);opacity:0;transition:opacity 1.2s}
+#app.on{opacity:1}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:rgba(13,13,26,.92);border-bottom:2px solid #00f3ff;position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:8px;cursor:pointer;color:#00f3ff;font-size:1.2rem;font-weight:bold}
+.logo img{height:32px;filter:drop-shadow(0 0 6px #00f3ff)}
+button{font-family:inherit;font-weight:bold;padding:8px 14px;cursor:pointer;transition:.2s;font-size:.88rem}
+.menu{background:rgba(255,0,127,.15);color:#ff007f;border:1px solid #ff007f}
+nav{position:fixed;top:60px;right:20px;background:#0d0d1a;border:1px solid #ff007f;display:none;flex-direction:column;min-width:180px;z-index:99}
+nav.open{display:flex}
+nav a{padding:13px 18px;border-bottom:1px solid rgba(255,0,127,.2);cursor:pointer}
+main{flex:1;display:flex;justify-content:center;align-items:center;padding:1.2rem}
+.sec{display:none;width:100%;justify-content:center;align-items:center;flex-direction:column;gap:2.5rem}
+.sec.on{display:flex}
+.sheet{width:min(94vw,720px);padding:3rem 1.2rem;background:linear-gradient(135deg,rgba(0,243,255,.15),rgba(0,168,255,.05));border:1.5px solid #00f3ff;box-shadow:0 0 35px rgba(0,243,255,.35);display:flex;flex-direction:column;align-items:center;text-align:center;opacity:0;transform:scaleY(.05);transition:.7s}
+.sheet.boot{opacity:1;transform:scale(1)}
+.title{font-size:clamp(1.5rem,5vw,3.1rem);font-weight:900;color:#fff;text-shadow:0 0 15px #00f3ff;letter-spacing:.22em;min-height:1.4em;margin-bottom:1.5rem}
+.cur{display:inline-block;width:10px;height:1em;background:#00f3ff;animation:blk .7s infinite}
+@keyframes blk{50%{opacity:0}}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;opacity:0;pointer-events:none;transition:.4s}
+.acts.on{opacity:1;pointer-events:auto}
+.b1{background:rgba(0,243,255,.2);color:#00f3ff;border:1.5px solid #00f3ff}
+.b2{background:rgba(255,0,127,.2);color:#ff007f;border:1.5px solid #ff007f}
+.bred{background:rgba(255,0,60,.2);color:#ff003c;border:1.5px solid #ff003c;box-shadow:0 0 15px rgba(255,0,60,.4)}
+.wrap{width:min(95vw,920px);padding:.5rem;scroll-margin-top:75px}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(0,243,255,.35);padding-bottom:.7rem;margin-bottom:1.2rem}
+.txt-item{margin-bottom:1.4rem;padding-left:.9rem;border-left:2px solid #ff007f;line-height:1.7;font-size:.92rem}
+.txt-item h3{color:#ff007f;font-size:1.08rem;margin-bottom:.35rem}
+.txt-item span{color:#00f3ff;font-size:.78rem}
+.web-list{display:flex;flex-direction:column;align-items:center}
+.web-list img{width:100%;max-width:640px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.2rem}
+.tab{background:rgba(0,243,255,.08);color:#94a3b8;border:1px solid rgba(0,243,255,.4);padding:7px 12px;font-size:.82rem}
+.tab.act{background:#00f3ff;color:#090910}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem}
+.card{background:rgba(0,243,255,.05);border:1px solid #ff007f;padding:.8rem;text-align:center;cursor:pointer;transition:.2s}
+.card:hover{box-shadow:0 0 15px rgba(255,0,127,.5);transform:translateY(-2px)}
+.card h3{color:#ff007f;margin-bottom:.6rem;font-size:1rem}
+.card img,.m-top img{width:100%;aspect-ratio:3/4;object-fit:cover;border:1px solid rgba(0,243,255,.3);background:#000}
+.lock-btn{margin-top:1.5rem;padding:1rem;border-top:1px dashed rgba(255,0,127,.5);text-align:center;cursor:pointer}
+.hk-modal,.mbox{width:min(92vw,520px);background:#09050d;border:2px solid #ff003c;padding:1.8rem 1.4rem;text-align:center;box-shadow:0 0 40px rgba(255,0,60,.45);animation:pop .25s ease-out}
+.mbox{max-width:620px;border-color:#00f3ff;background:#0d0d1a;text-align:left;max-height:92vh;overflow-y:auto}
+@keyframes pop{from{transform:scale(.85)}to{transform:scale(1)}}
+.m-top{display:flex;gap:1.2rem;align-items:center;margin-bottom:1rem}
+.m-top img{width:150px;border-color:#ff007f}
+.m-stat p{margin:.4rem 0;font-size:.9rem}
+.m-stat span{color:#00f3ff;font-weight:bold}
+.m-desc{border-left:2px solid #00f3ff;padding-left:.8rem;font-size:.88rem;line-height:1.5;margin-bottom:1rem}
+.m-btns{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.ebtn{background:rgba(255,0,127,.1);color:#e0f7fa;border:1px solid rgba(255,0,127,.5);padding:6px 4px;font-size:.78rem}
+.ebtn.act{background:#ff007f;color:#fff}
+</style>
+</head>
 <body>
 <div id="ld"><button id="sb" class="b1" onclick="st()">[ SYSTEM ACCESS ]</button>
 <div id="pb" style="display:none;flex-direction:column;align-items:center"><div id="lt" style="color:#00f3ff;letter-spacing:2px">DOWNLOADING... 0%</div><div class="bar"><div class="fill" id="lf"></div></div></div></div>
-<div id="app"><header><div class="logo" onclick="snd(1);go('home')"><img src="code.png"><span>CODE</span></div><button class="menu" onclick="snd(1);mn.classList.toggle('open')">메뉴 ☰</button></header>
+
+<div id="app">
+<header><div class="logo" onclick="snd(1);go('home')"><img src="code.png"><span>CODE</span></div><button class="menu" onclick="snd(1);mn.classList.toggle('open')">메뉴 ☰</button></header>
 <nav id="mn"><a onclick="snd(1);go('home')">메인 화면</a><a onclick="snd(1);go('all','b-ecl')">코드:이클립스</a><a onclick="snd(1);go('all','b-wld')">세계관</a><a onclick="snd(1);go('all','b-fac')">세력</a><a onclick="snd(1);go('all','b-chr')">캐릭터 보기</a><a onclick="snd(1);go('all','b-web')">프롤로그 웹툰</a></nav>
+
 <main>
 <section id="p-home" class="sec on"><div class="sheet" id="sh"><div class="title"><span id="tx"></span><span class="cur"></span></div><div id="ac" class="acts"><button class="b1" onclick="snd(1);go('all','b-web')">프롤로그 웹툰 보기</button><button class="b2" onclick="snd(1);go('all','b-wld')">세계관 보기</button></div></div></section>
+
 <section id="p-all" class="sec">
-  <div id="b-ecl" class="box"><div class="top"><h2 style="color:#00f3ff">// 코드:이클립스</h2><button class="b1" onclick="snd(1);go('home')">◀ 메인</button></div><div class="grid"><div class="card wcard"><h3>CODE ECLIPSE</h3><p>시스템의 균열 속에서 발견되어 해독되는 금기된 프로토콜. 무너진 2088년의 질서 속에서 모든 세력이 쫓는 핵심 열쇠.</p></div></div></div>
-  <div id="b-wld" class="box"><div class="top"><h2 style="color:#00f3ff">// 세계관</h2></div>
-    <div class="wgrid">
-      <div class="card wcard"><h3>01. 2088년: 무법의 시대</h3><p>현재 배경은 2088년. 2086년을 기점으로 정부와 공권력이 완전히 붕괴하여 미치지 않고서야 살아남을 수 없는 무법지대가 되었다. 그 혼란 속에서 무기 사업 거대 기업 <b>판테온 코퍼레이션</b>이 신약 <b>'이클립스'</b>를 발표했다. 상처를 순식간에 치료하고 첫 사용 시 초능력을 무작위로 개방해 주지만, 그 이면엔 치명적인 약점이 숨겨져 있다...</p></div>
-      <div class="card wcard"><h3>02. 기화 (통화 시스템)</h3><p>이 세계에서 통용되는 만국 공통 화폐. 물리적 지폐가 아닌 홀로그램 형태로 존재하며, 대부분 사용자의 손 쪽 내장 데이터 칩에 직접 저장된다. 화폐 가치는 <b>1천 기화 = 치킨 한 마리 값</b> 수준이다.</p></div>
-      <div class="card wcard"><h3>03. 사이버 사이코</h3><p>약물을 과다 복용하거나 복용 후 정신이 심각하게 붕괴될 시 발병하며, 치료는 불가능하다. 인간성 상실, 환각, 극단적 폭력성 등 심각한 신경 붕괴 증상이 나타난다.<br>진행 단계: <b>전구기(전조 증상) → 발병기(급성기) → 회복기</b> 순으로 나뉘며, 같은 단계라도 개인의 정신력에 따라 큰 차이를 보인다.</p></div>
-    </div>
-    <div class="ecl-free">
-      <h3>◈ 이클립스 (ECLIPSE)</h3>
-      <p>판테온 코퍼레이션이 발표한 특수 약물. 투여 즉시 상처를 회복시키고 무작위 초능력을 발현시킨다(현재까지 개방 가능한 초능력은 최대 1개). 약 <b>1만 기화</b>라는 비교적 저렴한 가격과 자신을 지켜야 한다는 생존 본능이 맞물려 전 세계 인구의 70%가 투여했다. 하지만 멘탈 붕괴나 과다 복용 시 정신이 완전히 망가진 <b>사이버 사이코</b>로 전락하는 치명적 리스크를 안고 있다.</p>
-    </div>
-    <div class="lock-box" onclick="snd(1);openHk()">
-      <div style="font-size:1.8rem;margin-bottom:.4rem">🔒</div>
-      <div style="color:#ff007f;font-weight:bold;letter-spacing:1px">[ CLASSIFIED DATA // 암호화된 기밀 상자 ]</div>
-      <div style="font-size:.8rem;color:#94a3b8;margin-top:.3rem">클릭하여 보안 프로토콜 접근</div>
+  <div id="b-ecl" class="wrap">
+    <div class="top"><h2 style="color:#00f3ff">// 코드:이클립스</h2><button class="b1" onclick="snd(1);go('home')">◀ 메인</button></div>
+    <div class="txt-item"><h3>CODE ECLIPSE</h3><p>시스템의 균열 속에서 발견되어 해독되는 금기된 프로토콜. 무너진 2088년의 질서 속에서 모든 세력이 쫓는 핵심 열쇠.</p></div>
+  </div>
+
+  <div id="b-wld" class="wrap">
+    <div class="top"><h2 style="color:#00f3ff">// 세계관</h2></div>
+    <div class="txt-item"><h3>01. 2088년: 무법의 시대</h3><p>현재 배경은 2088년. 2086년을 기점으로 정부와 공권력이 완전히 붕괴하여 미치지 않고서야 살아남을 수 없는 무법지대가 되었다. 그 혼란 속에서 무기 사업 거대 기업 <b>판테온 코퍼레이션</b>이 신약 <b>'이클립스'</b>를 발표했다. 상처를 순식간에 치료하고 첫 사용 시 초능력을 무작위로 개방해 주지만, 그 이면엔 치명적인 약점이 숨겨져 있다...</p></div>
+    <div class="txt-item"><h3>02. 기화 (통화 시스템)</h3><p>이 세계에서 통용되는 만국 공통 화폐. 물리적 지폐가 아닌 홀로그램 형태로 존재하며, 대부분 사용자의 손 쪽 내장 데이터 칩에 직접 저장된다. 화폐 가치는 <b>1천 기화 = 치킨 한 마리 값</b> 수준이다.</p></div>
+    <div class="txt-item"><h3>03. 사이버 사이코</h3><p>약물을 과다 복용하거나 복용 후 정신이 심각하게 붕괴될 시 발병하며, 치료는 불가능하다. 인간성 상실, 환각, 극단적 폭력성 등 심각한 신경 붕괴 증상이 나타난다.<br>진행 단계: <b>전구기(전조 증상) → 발병기(급성기) → 회복기</b> 순으로 나뉘며, 같은 단계라도 개인의 정신력에 따라 큰 차이를 보인다.</p></div>
+    <div class="txt-item" style="border-color:#00f3ff"><h3 style="color:#00f3ff">◈ 이클립스 (ECLIPSE)</h3><p>판테온 코퍼레이션이 발표한 특수 약물. 투여 즉시 상처를 회복시키고 무작위 초능력을 발현시킨다(현재까지 개방 가능한 초능력은 최대 1개). 약 <b>1만 기화</b>라는 비교적 저렴한 가격과 자신을 지켜야 한다는 생존 본능이 맞물려 전 세계 인구의 70%가 투여했다. 하지만 멘탈 붕괴나 과다 복용 시 정신이 완전히 망가진 <b>사이버 사이코</b>로 전락하는 치명적 리스크를 안고 있다.</p></div>
+    <div class="lock-btn" onclick="snd(1);openHk()">
+      <div style="font-size:2rem;margin-bottom:.3rem">🔒</div>
+      <div style="color:#ff007f;font-weight:bold;letter-spacing:1px">[ CLASSIFIED DATA // 잠긴 기밀 상자 ]</div>
+      <div style="font-size:.8rem;color:#94a3b8;margin-top:.2rem">클릭하여 상자 접근</div>
     </div>
   </div>
-  <div id="b-fac" class="box"><div class="top"><h2 style="color:#00f3ff">// 주요 세력</h2></div><div class="grid" id="fl"></div></div>
-  <div id="b-chr" class="box"><div class="top"><h2 style="color:#00f3ff">// 캐릭터 보기</h2></div><div class="tabs" id="ft"></div><div class="grid" id="cl"></div></div>
-  <div id="b-web" class="box"><div class="top"><h2 style="color:#00f3ff">// 프롤로그 웹툰</h2></div><div class="web-list" id="wl"></div></div>
+
+  <div id="b-fac" class="wrap"><div class="top"><h2 style="color:#00f3ff">// 주요 세력</h2></div><div id="fl"></div></div>
+  <div id="b-chr" class="wrap"><div class="top"><h2 style="color:#00f3ff">// 캐릭터 보기</h2></div><div class="tabs" id="ft"></div><div class="grid" id="cl"></div></div>
+  <div id="b-web" class="wrap"><div class="top"><h2 style="color:#00f3ff">// 프롤로그 웹툰</h2></div><div class="web-list" id="wl"></div></div>
 </section>
-</main></div>
+</main>
+</div>
 
 <div id="hk" onclick="if(event.target===this){snd(1);hk.classList.remove('on')}">
   <div class="hk-modal">
@@ -39,7 +113,7 @@
       <div id="hk-txt" style="color:#ff003c;font-weight:bold;letter-spacing:2px">해킹중... 0%</div>
       <div class="bar rbar"><div class="fill rfill" id="hk-fill"></div></div>
     </div>
-    <div id="hk-res" style="display:none;text-align:left;border:1px solid #ff003c;background:rgba(255,0,60,.1);padding:1rem;margin-top:1rem;font-size:.86rem;line-height:1.6">
+    <div id="hk-res" style="display:none;text-align:left;border-left:2px solid #ff003c;padding-left:.8rem;margin-top:1rem;font-size:.86rem;line-height:1.6">
       <div style="color:#ff003c;font-weight:bold;margin-bottom:.4rem">⚠ DECRYPTED // 기밀 문서 해제 완료</div>
       <p id="hk-data">[기밀 기록 #088] 이클립스 약물의 진정한 목적은 인류 보호가 아니다. 약물 투여자의 신경망은 판테온 메인 서버와 실시간 동기화되며, 임계치를 넘긴 사이버 사이코는 '코드:이클립스' 프로토콜의 생체 단말기로 강제 전환된다.</p>
     </div>
@@ -138,5 +212,7 @@ function rc(f){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('
 function om(id){let x=C.find(v=>v.id===id);mnm.textContent=x.n;mfc.textContent=x.f;mag.textContent=x.a;mgn.textContent=x.g;mrl.textContent=x.r;mds.textContent=x.d;mbt.innerHTML=E.map((e,i)=>`<button class="ebtn${i?'':' act'}" onclick="snd(1);se('${id}',${i},this)">${e}</button>`).join('');se(id,0);md.classList.add('on')}
 function se(id,i,b){if(b){document.querySelectorAll('.ebtn').forEach(x=>x.classList.remove('act'));b.classList.add('act')}let n=id==='g'?(i===7?2:i===8?3:1):i+1;mim.dataset.t='';mim.onerror=()=>ie(mim);mim.src=`${id}${n}.png`}
 function st(){snd(1);sb.style.display='none';pb.style.display='flex';let p=0,iv=setInterval(()=>{p+=5;lf.style.width=p+'%';lt.textContent=`DOWNLOADING... ${p}%`;if(p%10===0)snd(2,p);if(p>=100){clearInterval(iv);setTimeout(()=>{ld.classList.add('hide');app.classList.add('on');setTimeout(()=>{sh.classList.add('boot');setTimeout(run,450)},700)},250)}},65)}
-window.onload=()=>{for(let i=1;i<=9;i++)wl.innerHTML+=`<img src="${i}.png" onerror="ie(this)">`;ft.innerHTML=F.map(f=>`<button class="tab" onclick="snd(1);rc('${f}')">${f}</button>`).join('');fl.innerHTML=F.slice(1).map((f,i)=>`<div class="card" style="cursor:default"><span>SECTOR 0${i+1}</span><h3>${f}</h3><p>${f} 세력 데이터.</p></div>`).join('');rc('전체')};
-</script></body></html>
+window.onload=()=>{for(let i=1;i<=9;i++)wl.innerHTML+=`<img src="${i}.png" onerror="ie(this)">`;ft.innerHTML=F.map(f=>`<button class="tab" onclick="snd(1);rc('${f}')">${f}</button>`).join('');fl.innerHTML=F.slice(1).map((f,i)=>`<div class="txt-item"><span>SECTOR 0${i+1}</span><h3>${f}</h3><p>${f} 세력 데이터.</p></div>`).join('');rc('전체')};
+</script>
+</body>
+</html>
